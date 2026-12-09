@@ -209,25 +209,36 @@ if(document.documentElement.classList.contains('swap')){
   });
 }
 
-/* Employer stage: size the showcase card so it fits between the two people (no hand over the card) */
+/* Size each showcase card so the people beside it do not reach over it:
+   employer card between the two people, job-seeker card clear of the woman's raised hand */
 (function(){
-  const card = document.querySelector('.showcase.emp');
-  const woman = document.querySelector('.f-woman'), man = document.querySelector('.f-man');
-  if(!card || !woman || !man) return;
-  const NATURAL = 300, MIN = .62, ALLOW = 15; // card width at zoom 1; px the card may tuck in front of each figure
-  function fit(){
+  const NATURAL = 300, MIN = .62, ALLOW = 15; // card width at zoom 1; px the card may tuck in front of a figure
+  const sets = [
+    {card:'.showcase.emp',  left:'.f-woman',  right:'.f-man'},
+    {card:'.showcase.cand', left:'.f-cwoman', right:null}
+  ].map(o => ({card:document.querySelector(o.card), left:o.left && document.querySelector(o.left), right:o.right && document.querySelector(o.right)}))
+   .filter(o => o.card && (o.left || o.right));
+  if(!sets.length) return;
+  function fitOne({card, left, right}){
     card.style.zoom = '';
-    const cssZoom = parseFloat(getComputedStyle(card).zoom) || 1;
-    const w = woman.getBoundingClientRect(), m = man.getBoundingClientRect(), c = card.getBoundingClientRect();
-    if(!w.width || !m.width || !c.width) return;
-    const centre = (c.left + c.right) / 2;
-    const half = Math.min(centre - (w.right - ALLOW), (m.left + ALLOW) - centre);
-    const z = Math.max(MIN, Math.min(cssZoom, 2 * half / NATURAL));
-    if(z < cssZoom) card.style.zoom = z.toFixed(3);
+    const max = parseFloat(getComputedStyle(card).zoom) || 1;
+    let z = max;
+    for(let i = 0; i < 5; i++){
+      const c = card.getBoundingClientRect();
+      if(!c.width) return;
+      let over = 0;
+      if(left){ const l = left.getBoundingClientRect(); if(l.width) over = Math.max(over, (l.right - ALLOW) - c.left); }
+      if(right){ const r = right.getBoundingClientRect(); if(r.width) over = Math.max(over, c.right - (r.left + ALLOW)); }
+      if(over <= .5) break;
+      z = Math.max(MIN, z * (c.width - 2 * over) / c.width);
+      card.style.zoom = z.toFixed(3);
+      if(z === MIN) break;
+    }
   }
+  const fit = () => sets.forEach(fitOne);
   let raf;
   const schedule = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit); };
   addEventListener('resize', schedule);
-  [woman, man].forEach(img => img.complete ? 0 : img.addEventListener('load', schedule));
+  document.querySelectorAll('.stage .fig img, .stage img.fig').forEach(img => img.complete || img.addEventListener('load', schedule));
   schedule();
 })();
