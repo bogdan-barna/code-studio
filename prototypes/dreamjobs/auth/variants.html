@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DreamJobs – Autentificare candidat / angajator (5 variante)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1E2328; --muted:#50555F; --line:#CDD2E1; --soft:#F4F7FE;
+  --ease:cubic-bezier(.22,.8,.24,1);
+  --t:520ms;
+}
+body[data-role="candidate"]{
+  --panel:#2B63FF; --panel-ink:#fff; --accent:#1E64E1; --accent-2:#1E64E1; --accent-d:#0A4AB4; --tint:#E8F0FF;
+}
+body[data-role="employer"]{
+  --panel:#D53252; --panel-ink:#fff; --accent:#D81F5E; --accent-2:#F2364A; --accent-d:#A61C40; --tint:#FDEBEF;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* ---------- header (unchanged structure) ---------- */
+.top{height:64px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 40px;background:#fff;position:relative;z-index:20}
+.back{display:inline-flex;gap:10px;align-items:center;font-size:14px;text-decoration:none;justify-self:start}
+.logo{height:44px;display:block}
+.top-right{justify-self:end;display:flex;gap:16px;align-items:center}
+.reg{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:6px 16px;font-size:13px;line-height:1.25;min-height:44px;text-align:center;transition:background var(--t) var(--ease)}
+.reg small{display:block;font-size:11px;opacity:.9}
+
+/* ---------- stage ---------- */
+.stage{position:relative;min-height:calc(100vh - 64px);display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.panel{position:relative;background:var(--panel);color:var(--panel-ink);transition:background-color var(--t) var(--ease), transform 700ms var(--ease);overflow:visible;z-index:2}
+.panel-copy{position:relative;z-index:3;padding:clamp(40px,16vh,170px) 0 40px clamp(32px,5vw,66px);max-width:420px}
+.panel h1{font-size:clamp(28px,2.6vw,38px);line-height:1.3;margin:0 0 20px;font-weight:600}
+.panel p{font-size:clamp(15px,1.3vw,19px);line-height:1.5;margin:0 0 32px}
+.cta{display:flex;align-items:center;gap:20px;justify-content:space-between;width:100%;background:#fff;color:var(--ink);border:0;border-radius:8px;padding:18px 28px 18px 32px;text-align:center;font-size:18px;font-weight:500;line-height:1.5;box-shadow:0 1px 0 rgba(0,0,0,.08);transition:transform 200ms var(--ease), box-shadow 200ms}
+.cta:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.cta .arr{flex:none;width:40px;height:40px;border-radius:8px;background:var(--accent);display:grid;place-items:center;transition:background var(--t)}
+.cta span{flex:1}
+.swap-text{display:inline-block;transition:opacity 220ms, transform 220ms var(--ease)}
+.is-swapping .swap-text{opacity:0;transform:translateY(6px)}
+
+/* ---------- figures ---------- */
+.fig{position:absolute;pointer-events:none;user-select:none;transition:opacity 420ms var(--ease), transform 620ms var(--ease);will-change:transform,opacity}
+.fig{--sh:calc(100vh - 64px)}
+.fig-cand{height:min(78vh,640px);top:calc(var(--sh) - min(78vh,640px) - 4vh);right:-95px;z-index:4}
+.fig-man{height:min(88vh,780px);top:calc(var(--sh) - min(88vh,780px) + 1vh);right:-120px;z-index:4}
+.fig-woman{height:min(34vh,310px);top:calc(var(--sh) - min(34vh,310px) + 1vh);left:-30px;z-index:1}
+.fig-shop{height:min(18vh,150px);top:24px;right:20px;z-index:1}
+.fig-recruiter{display:none}
+body[data-role="candidate"] .emp{opacity:0;transform:translateY(60px) scale(.96)}
+body[data-role="employer"] .cand{opacity:0;transform:translateY(60px) scale(.96)}
+body[data-role="employer"] .fig-shop{transition-delay:120ms}
+body[data-role="employer"] .fig-woman{transition-delay:60ms}
+
+/* clouds (used in employer mode + V3 sky) */
+.sky{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none;opacity:0;transition:opacity var(--t)}
+.cloud{position:absolute;width:150px;opacity:.9;animation:drift linear infinite}
+.cloud.c1{top:12%;left:-20%;animation-duration:46s}
+.cloud.c2{top:52%;left:-30%;width:110px;animation-duration:62s;animation-delay:-20s;opacity:.7}
+.cloud.c3{top:78%;left:-25%;width:190px;animation-duration:74s;animation-delay:-40s;opacity:.55}
+@keyframes drift{to{transform:translateX(160vw)}}
+body[data-role="employer"] .sky{opacity:.35}
+
+/* ---------- form side ---------- */
+.form-side{position:relative;display:flex;justify-content:center;align-items:flex-start;padding:52px 32px 60px;transition:transform 700ms var(--ease);z-index:3}
+.card{width:100%;max-width:388px;background:var(--soft);border-radius:24px;padding:32px 32px 24px;position:relative;z-index:2;transition:background var(--t)}
+.card h2{font-size:22px;font-weight:500;text-align:center;line-height:1.45;margin:0 0 28px;min-height:96px;display:flex;align-items:center;justify-content:center}
+.label{font-size:14px;font-weight:500;margin:0 0 12px}
+.soc{display:flex;gap:6px;align-items:center;justify-content:center;width:100%;min-height:50px;background:#fff;border:1px solid var(--line);border-radius:8px;font-size:13px;color:var(--muted);margin-bottom:16px}
+.soc img{width:20px;height:20px}
+.field{display:block;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 30px 14px;margin-bottom:24px;transition:border-color 160ms}
+.field:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.field span{display:block;font-size:13px;margin-bottom:4px}
+.field input{width:100%;border:0;outline:0;font:inherit;font-size:15px;padding:2px 0;background:transparent;color:var(--ink)}
+.links{text-align:right;font-size:13px;display:flex;flex-direction:column;gap:14px;margin:-8px 0 24px}
+.links a:last-child{color:var(--accent);font-weight:500;transition:color var(--t)}
+.submit{width:100%;min-height:50px;border:0;border-radius:8px;color:#fff;font-size:14px;font-weight:500;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:filter 160ms, transform 160ms}
+.submit:hover{filter:brightness(1.08)}
+.submit:active{transform:scale(.98)}
+
+/* ---------- toggles (one per variant) ---------- */
+.tg{display:none}
+
+/* V1 — segmented pill */
+.v1 .tg-seg{display:grid}
+.tg-seg{grid-template-columns:1fr 1fr;position:relative;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:26px}
+.tg-seg button{position:relative;z-index:1;border:0;background:none;min-height:42px;border-radius:999px;font-size:14px;font-weight:500;color:var(--muted);display:flex;gap:8px;align-items:center;justify-content:center;transition:color 300ms}
+.tg-seg button[aria-pressed="true"]{color:#fff}
+.tg-seg .thumb{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:transform 420ms var(--ease), background var(--t);box-shadow:0 4px 12px color-mix(in srgb,var(--accent) 35%,transparent)}
+body[data-role="employer"] .tg-seg .thumb{transform:translateX(100%)}
+
+/* V2 — panel swap (the panel CTA is the toggle; layout mirrors) */
+.v2 .panel{grid-column:1;grid-row:1}
+.v2 .form-side{grid-column:2;grid-row:1}
+.v2[data-role="employer"] .panel{transform:translateX(100%)}
+.v2[data-role="employer"] .form-side{transform:translateX(-100%)}
+.v2[data-role="employer"] .panel-copy{margin-left:auto;padding-left:0;padding-right:clamp(32px,5vw,66px);text-align:right}
+.v2 .fig-man{right:auto;left:-140px;transform:scaleX(-1)}
+.v2[data-role="candidate"] .fig-man{transform:scaleX(-1) translateY(60px)}
+.v2 .fig-woman{left:auto;right:-20px}
+.v2 .fig-shop{right:auto;left:20px}
+.v2 .tg-hint{display:block}
+.tg-hint{font-size:13px;text-align:center;margin:-10px 0 22px;color:var(--muted)}
+.tg-hint button{border:0;background:none;color:var(--accent);font-weight:600;text-decoration:underline;padding:4px}
+
+/* V3 — sky: tabs with icons, employer panel becomes daylight sky with parallax */
+.v3 .tg-tabs{display:flex}
+.tg-tabs{gap:6px;border-bottom:1px solid var(--line);margin:-8px -8px 24px}
+.tg-tabs button{flex:1;border:0;background:none;padding:12px 6px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--muted);position:relative;min-height:44px}
+.tg-tabs button svg{width:22px;height:22px}
+.tg-tabs button::after{content:"";position:absolute;left:18%;right:18%;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--accent);transform:scaleX(0);transition:transform 320ms var(--ease)}
+.tg-tabs button[aria-pressed="true"]{color:var(--accent)}
+.tg-tabs button[aria-pressed="true"]::after{transform:scaleX(1)}
+.v3[data-role="employer"]{--panel:#DFF0F8;--panel-ink:#1E2328}
+.v3[data-role="employer"] .sky{opacity:1}
+.v3 .cloud{filter:drop-shadow(0 6px 10px rgba(30,100,225,.06))}
+.v3[data-role="employer"] .cta{box-shadow:0 8px 24px rgba(30,100,225,.12)}
+.v3 .fig-shop{top:44vh;right:auto;left:58%;height:min(16vh,130px)}
+.v3 [data-depth]{translate:var(--px,0) var(--py,0)}
+.v3 .tg-tabs + h2{min-height:96px}
+
+/* V4 — role cards with avatars */
+.v4 .tg-cards{display:grid}
+.tg-cards{grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.tg-cards button{background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 10px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;transition:border-color 260ms, box-shadow 260ms, transform 260ms var(--ease);min-height:44px}
+.tg-cards .av{width:56px;height:56px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--tint);transition:background var(--t)}
+.tg-cards .av img{width:100%;height:100%;object-fit:cover}
+.tg-cards .av .crop{width:56px;height:56px;object-fit:cover;object-position:62% 4%;transform:scale(2.4);transform-origin:62% 8%}
+.tg-cards b{font-size:14px;font-weight:600}
+.tg-cards small{font-size:12px;color:var(--muted);line-height:1.35}
+.tg-cards button[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 8px 20px color-mix(in srgb,var(--accent) 22%,transparent);transform:translateY(-2px)}
+.tg-cards button[aria-pressed="true"] b{color:var(--accent)}
+.v4 .fig{transition:opacity 300ms, transform 640ms cubic-bezier(.34,1.56,.64,1)}
+.v4[data-role="candidate"] .emp, .v4[data-role="employer"] .cand{transform:translateY(0) scale(.6);opacity:0}
+
+/* V5 — header switch + circular colour wipe from the switch */
+.v5 .tg-switch{display:flex}
+.tg-switch{align-items:center;gap:10px;font-size:13px;font-weight:500}
+.tg-switch .lab{color:#969BA5;transition:color 300ms}
+.tg-switch .lab.on{color:var(--ink)}
+.tg-switch button{width:60px;height:32px;border-radius:999px;border:0;background:var(--accent);position:relative;transition:background var(--t)}
+.tg-switch button::before{content:"";position:absolute;inset:-6px}
+.tg-switch .knob{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform 380ms var(--ease);display:grid;place-items:center}
+.tg-switch .knob svg{width:14px;height:14px;color:var(--accent)}
+.v5[data-role="employer"] .tg-switch .knob{transform:translateX(28px)}
+.wipe{position:absolute;inset:0;z-index:0;pointer-events:none;clip-path:circle(0% at var(--wx,50%) var(--wy,0%));background:var(--wipe-c,#D53252)}
+.v5 .panel{transition:background-color 0s linear 780ms}
+.wipe.go{transition:clip-path 800ms var(--ease);clip-path:circle(150% at var(--wx,50%) var(--wy,0%))}
+
+/* ---------- variant picker (prototype chrome only) ---------- */
+.picker{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;background:#1E2328;color:#fff;border-radius:999px;padding:6px;display:flex;gap:4px;box-shadow:0 12px 30px rgba(0,0,0,.28);font-size:13px}
+.picker button{border:0;background:none;color:#C9CED8;border-radius:999px;padding:8px 14px;min-height:40px;white-space:nowrap}
+.picker button[aria-pressed="true"]{background:#fff;color:#1E2328;font-weight:600}
+.picker .k{opacity:.6;margin-right:6px}
+.note{position:fixed;right:18px;bottom:18px;z-index:50;background:#fff;color:#1E2328;border-radius:12px;padding:10px 16px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.14);max-width:300px;line-height:1.45}
+@media (max-width:1280px){.note{display:none}}
+
+/* ---------- responsive ---------- */
+@media (max-width: 980px){
+  .top{padding:0 16px}
+  .logo{height:32px}
+  .stage{grid-template-columns:1fr}
+  .panel{min-height:auto}
+  .panel-copy{padding:28px 20px 24px;max-width:none}
+  .panel .cta,.fig{display:none}
+  .panel h1{font-size:24px;margin-bottom:8px}
+  .panel p{margin:0;font-size:15px}
+  .v2[data-role="employer"] .panel,.v2[data-role="employer"] .form-side{transform:none}
+  .v2[data-role="employer"] .panel-copy{text-align:left;padding:28px 20px 24px}
+  .form-side{padding:24px 16px 110px}
+  .v5 .tg-switch .lab{display:none}
+  .reg{display:none}
+  .picker{max-width:96vw;overflow-x:auto}
+  .picker .nm{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition-duration:1ms!important;animation:none!important}
+}
+</style>
+</head>
+<body class="v1" data-role="candidate">
+
+<header class="top">
+  <a class="back" href="#" onclick="return false">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+    Înapoi
+  </a>
+  <img class="logo" src="assets/logo.png" alt="DreamJobs.ro">
+  <div class="top-right">
+    <div class="tg tg-switch" role="group" aria-label="Tip cont">
+      <span class="lab" data-lab="candidate">Candidat</span>
+      <button type="button" data-flip aria-label="Comută între candidat și angajator" aria-pressed="false">
+        <span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg></span>
+      </button>
+      <span class="lab" data-lab="employer">Angajator</span>
+    </div>
+    <button class="reg" type="button"><span class="swap-text" data-t="reg">Înregistrare<small>aplicanți</small></span></button>
+  </div>
+</header>
+
+<main class="stage">
+  <section class="panel" aria-label="Prezentare">
+    <div class="wipe" aria-hidden="true"></div>
+    <div class="sky" aria-hidden="true">
+      <img class="cloud c1" src="assets/cloud-small.svg" alt="">
+      <img class="cloud c2" src="assets/cloud-small.svg" alt="">
+      <img class="cloud c3" src="assets/cloud-small.svg" alt="">
+    </div>
+
+    <div class="panel-copy">
+      <h1 class="swap-text" data-t="h1"></h1>
+      <p class="swap-text" data-t="p"></p>
+      <button class="cta" type="button" data-flip>
+        <span class="swap-text" data-t="cta"></span>
+        <i class="arr" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i>
+      </button>
+    </div>
+
+    <img class="fig fig-cand cand" data-depth="1" src="assets/candidate-man.svg" alt="">
+    <img class="fig fig-man emp" data-depth="1" src="assets/employer-man.svg" alt="">
+    <img class="fig fig-woman emp" data-depth="2" src="assets/employer-woman.svg" alt="">
+    <img class="fig fig-shop emp" data-depth="3" src="assets/shop-cloud.svg" alt="">
+  </section>
+
+  <section class="form-side">
+    <form class="card" onsubmit="return false" aria-labelledby="ftitle">
+
+      <!-- V1 -->
+      <div class="tg tg-seg" role="group" aria-label="Tip cont">
+        <span class="thumb" aria-hidden="true"></span>
+        <button type="button" data-role-btn="candidate">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Candidat</button>
+        <button type="button" data-role-btn="employer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>Angajator</button>
+      </div>
+
+      <!-- V2 -->
+      <p class="tg tg-hint"><span class="swap-text" data-t="hint"></span> <button type="button" data-flip class="swap-text" data-t="hintbtn"></button></p>
+
+      <!-- V3 -->
+      <div class="tg tg-tabs" role="group" aria-label="Tip cont">
+        <button type="button" data-role-btn="candidate">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>Caut un job</button>
+        <button type="button" data-role-btn="employer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M10 21v-4h4v4"/></svg>Recrutez</button>
+      </div>
+
+      <!-- V4 -->
+      <div class="tg tg-cards" role="group" aria-label="Tip cont">
+        <button type="button" data-role-btn="candidate">
+          <span class="av"><img class="crop" src="assets/candidate-man.svg" alt=""></span>
+          <b>Candidat</b><small>Caut un loc de muncă</small>
+        </button>
+        <button type="button" data-role-btn="employer">
+          <span class="av"><img src="assets/avatar-recruiter.png" alt=""></span>
+          <b>Angajator</b><small>Companie / recruiter</small>
+        </button>
+      </div>
+
+      <h2 id="ftitle"><span class="swap-text" data-t="title"></span></h2>
+
+      <p class="label">Autentificare cu contul de social media</p>
+      <button class="soc" type="button"><img src="assets/linkedin.svg" alt="">Autentificare cu Linkedin</button>
+      <button class="soc" type="button"><img src="assets/google.svg" alt="">Autentificare cu Google</button>
+
+      <p class="label" style="margin-top:28px">Autentificare cu e-mail</p>
+      <label class="field"><span>Adresa de e-mail</span><input type="email" autocomplete="email"></label>
+      <label class="field"><span>Parolă</span><input type="password" autocomplete="current-password"></label>
+
+      <div class="links">
+        <a href="#" onclick="return false">Ai uitat parola?</a>
+        <a href="#" onclick="return false">Autentificare cu cod</a>
+      </div>
+      <button class="submit" type="submit"><span class="swap-text" data-t="submit"></span></button>
+    </form>
+  </section>
+</main>
+
+<p class="note" id="note"></p>
+<nav class="picker" aria-label="Variante">
+  <button type="button" data-v="1"><span class="k">1</span><span class="nm">Pill</span></button>
+  <button type="button" data-v="2"><span class="k">2</span><span class="nm">Panel swap</span></button>
+  <button type="button" data-v="3"><span class="k">3</span><span class="nm">Cer senin</span></button>
+  <button type="button" data-v="4"><span class="k">4</span><span class="nm">Carduri</span></button>
+  <button type="button" data-v="5"><span class="k">5</span><span class="nm">Switch</span></button>
+</nav>
+
+<script>
+const COPY = {
+  candidate:{
+    h1:"Găsește jobul visurilor tale",
+    p:"Intră în cont și aplică rapid la mii de joburi verificate din toată țara.",
+    cta:"Ești angajator? Intră în contul de angajator",
+    title:"Autentificare ca persoană în căutarea unui loc de muncă",
+    submit:"Autentificare",
+    reg:"Înregistrare<small>aplicanți</small>",
+    hint:"Recrutezi pentru o companie?", hintbtn:"Comută pe angajator"
+  },
+  employer:{
+    h1:"Găsește oamenii potriviți",
+    p:"Publică anunțuri, gestionează candidații și construiește-ți echipa visurilor.",
+    cta:"Cauți un job? Intră în contul de candidat",
+    title:"Autentificare ca angajator / recruiter",
+    submit:"Autentificare angajator",
+    reg:"Înregistrare<small>companie</small>",
+    hint:"Cauți un loc de muncă?", hintbtn:"Comută pe candidat"
+  }
+};
+// V2 keeps the original panel text: the panel always advertises the *other* account
+const COPY_V2 = {
+  candidate:{h1:"Autentificare ca angajator", p:"Conectează-te la profilul tău de angajator cu adresa ta de e-mail și parola.", cta:"Intră în contul de angajator"},
+  employer:{h1:"Autentificare ca candidat", p:"Cauți un job? Conectează-te la profilul tău de candidat.", cta:"Intră în contul de candidat"}
+};
+const NOTES = {
+  1:"Pill segmentat în card. Panoul își schimbă culoarea, figura candidatului iese, echipa angajatorului intră.",
+  2:"Cel mai apropiat de pagina actuală: butonul din panou e comutatorul. Panoul alunecă pe partea cealaltă, formularul vine în locul lui.",
+  3:"Tab-uri cu iconițe. Pentru angajator panoul devine cerul DreamJobs cu nori care plutesc; figurile au parallax la mișcarea mouse-ului.",
+  4:"Două carduri de rol cu avatare. Figurile ies/intră cu un mic „bounce”.",
+  5:"Switch în header. La comutare culoarea nouă se revarsă circular din poziția switch-ului."
+};
+
+const body = document.body;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function variant(){ return +body.className.match(/v(\d)/)[1]; }
+
+function paintCopy(role){
+  const c = Object.assign({}, COPY[role], variant()===2 ? COPY_V2[role] : {});
+  document.querySelectorAll('[data-t]').forEach(el=>{
+    const v = c[el.dataset.t]; if(v==null) return;
+    if(el.dataset.t==='reg') el.innerHTML = v; else el.textContent = v;
+  });
+  document.querySelectorAll('[data-role-btn]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.roleBtn===role));
+  document.querySelectorAll('[data-lab]').forEach(l=>l.classList.toggle('on', l.dataset.lab===role));
+  document.querySelector('.tg-switch [data-flip]').setAttribute('aria-pressed', role==='employer');
+}
+
+function setRole(role, origin){
+  if(role===body.dataset.role) return;
+  if(variant()===5 && !reduce) wipe(role, origin);
+  body.classList.add('is-swapping');
+  setTimeout(()=>{ paintCopy(role); body.classList.remove('is-swapping'); }, reduce?0:200);
+  body.dataset.role = role;
+  history.replaceState(null,'',`#v${variant()}-${role}`);
+}
+
+function wipe(role, origin){
+  const panel = document.querySelector('.panel');
+  const w = panel.querySelector('.wipe');
+  const pr = panel.getBoundingClientRect();
+  const sw = (origin && origin.closest('.tg-switch')) ? origin.getBoundingClientRect()
+           : origin ? origin.getBoundingClientRect() : {left:pr.right,top:pr.top,width:0,height:0};
+  w.style.setProperty('--wx', (sw.left+sw.width/2-pr.left)+'px');
+  w.style.setProperty('--wy', (sw.top+sw.height/2-pr.top)+'px');
+  w.style.setProperty('--wipe-c', role==='employer' ? '#D53252' : '#2B63FF');
+  w.classList.remove('go'); void w.offsetWidth; w.classList.add('go');
+  setTimeout(()=>{ w.classList.remove('go'); }, 820);
+}
+
+function setVariant(v){
+  body.className = 'v'+v;
+  document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed', +b.dataset.v===v));
+  document.getElementById('note').textContent = NOTES[v];
+  paintCopy(body.dataset.role);
+  document.querySelectorAll('[data-depth]').forEach(el=>{el.style.removeProperty('--px');el.style.removeProperty('--py');});
+  history.replaceState(null,'',`#v${v}-${body.dataset.role}`);
+}
+
+document.addEventListener('click', e=>{
+  const rb = e.target.closest('[data-role-btn]');
+  if(rb) return setRole(rb.dataset.roleBtn, rb);
+  const fl = e.target.closest('[data-flip]');
+  if(fl) return setRole(body.dataset.role==='candidate'?'employer':'candidate', fl);
+  const vb = e.target.closest('[data-v]');
+  if(vb) return setVariant(+vb.dataset.v);
+});
+
+// arrow keys move between the two role buttons of a group
+document.addEventListener('keydown', e=>{
+  const rb = e.target.closest('[data-role-btn]');
+  if(rb && (e.key==='ArrowLeft'||e.key==='ArrowRight')){
+    const other = [...rb.parentElement.querySelectorAll('[data-role-btn]')].find(b=>b!==rb);
+    other.focus(); setRole(other.dataset.roleBtn, other); e.preventDefault();
+  }
+  if(!e.target.closest('input') && /^[1-5]$/.test(e.key)) setVariant(+e.key);
+});
+
+// V3 parallax
+document.querySelector('.panel').addEventListener('pointermove', e=>{
+  if(variant()!==3 || reduce) return;
+  const r = e.currentTarget.getBoundingClientRect();
+  const x = (e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+  document.querySelectorAll('[data-depth]').forEach(el=>{
+    const d = +el.dataset.depth*8;
+    el.style.setProperty('--px', (-x*d)+'px'); el.style.setProperty('--py', (-y*d)+'px');
+  });
+});
+
+const m = location.hash.match(/v(\d)(?:-(candidate|employer))?/);
+if(m && m[2]) body.dataset.role = m[2];
+setVariant(m ? Math.min(5,Math.max(1,+m[1])) : 1);
+</script>
+</body>
+</html>
