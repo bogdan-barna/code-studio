@@ -748,7 +748,7 @@ body[data-role="candidate"] .stage:has(.f-cwoman) .stage-copy{padding-top:clamp(
 .stage:has(.f-cand-reg) .stage-copy{padding-top:clamp(28px,4.4vh,44px)}
 .stage:has(.f-cand-reg) .showcase.cand{bottom:2vh}
 .stage:has(.f-cand-reg) .showcase.emp{zoom:1.2}
-/* v88: colour-swap preview (?colors=swap / ?colors=classic): employer blue, job seeker red */
+/* v88: colour swap, now the default (?colors=classic brings back blue job seeker / red employer): employer blue, job seeker red */
 html.swap body[data-role="candidate"]{--accent:#FB3C59;--accent-h:#E42D4A;--accent-soft:#FDECEF;--stage:#FB3C59;--stage-disc:#FF5470;--stage-muted:rgba(255,255,255,.9)}
 html.swap body[data-role="employer"]{--accent:#2B64FF;--accent-h:#1F52E6;--accent-soft:#E9F0FC;--stage:#2B64FF;--stage-disc:#3D72FF;--stage-muted:rgba(255,255,255,.82)}
 /* v94: rocket flying to the top-right corner (job seeker) */
