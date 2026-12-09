@@ -794,4 +794,5 @@ body[data-page="register"][data-role="employer"] .stage .stage-copy{max-width:ca
 /* v105: employer people as tall as the job-seeker pair */
 .f-woman{height:min(54vh,470px);left:-1.2%;right:auto}
 .f-man{height:min(54vh,470px);right:-1%}
-.f-woman{left:-4.5%}.f-man{right:-4%}
+/* v107: employer people pulled in from the edges on wide stages, at the edges on narrow ones so the card does not cover them */
+.f-woman{left:clamp(-4.5%,calc((100% - 880px) / 4),4%)}.f-man{right:clamp(-4%,calc((100% - 880px) / 4),4%)}
