@@ -208,3 +208,26 @@ if(document.documentElement.classList.contains('swap')){
     if(blue[name]) img.src = 'assets/' + blue[name];
   });
 }
+
+/* Employer stage: size the showcase card so it fits between the two people (no hand over the card) */
+(function(){
+  const card = document.querySelector('.showcase.emp');
+  const woman = document.querySelector('.f-woman'), man = document.querySelector('.f-man');
+  if(!card || !woman || !man) return;
+  const NATURAL = 300, MIN = .62, ALLOW = 15; // card width at zoom 1; px the card may tuck in front of each figure
+  function fit(){
+    card.style.zoom = '';
+    const cssZoom = parseFloat(getComputedStyle(card).zoom) || 1;
+    const w = woman.getBoundingClientRect(), m = man.getBoundingClientRect(), c = card.getBoundingClientRect();
+    if(!w.width || !m.width || !c.width) return;
+    const centre = (c.left + c.right) / 2;
+    const half = Math.min(centre - (w.right - ALLOW), (m.left + ALLOW) - centre);
+    const z = Math.max(MIN, Math.min(cssZoom, 2 * half / NATURAL));
+    if(z < cssZoom) card.style.zoom = z.toFixed(3);
+  }
+  let raf;
+  const schedule = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit); };
+  addEventListener('resize', schedule);
+  [woman, man].forEach(img => img.complete ? 0 : img.addEventListener('load', schedule));
+  schedule();
+})();
