@@ -11,6 +11,7 @@ window.UI = {
 ro:{
   titleLogin:'Autentificare – DreamJobs.ro', titleReg:'Creează cont – DreamJobs.ro', langLabel:'Limba',
   navLabel:'Meniu principal', menu:'Meniu', navJobs:'Joburi', navCompanies:'Companii', navBlog:'Blog', navPodcast:'Podcast', navCv:'CV-Generator', navNew:'Nou', navEmployers:'Pentru angajatori',
+  empAccess:'Access angajatori', empPrices:'Prețuri', empPremium:'Recrutare Premium', empAward:'Premiul Lovable Workplaces', empLogin:'Intră în contul de angajator', empRegister:'Creează cont de angajator',
   back:'Înapoi', roleGroup:'Tip de cont',
   cand:'Candidat', candSub:'Caut un loc de muncă', emp:'Angajator', empSub:'Recrutez pentru o companie',
   or:'sau cu adresa de e-mail', email:'Adresa de e-mail', pass:'Parolă', showPw:'Arată parola', hidePw:'Ascunde parola',
@@ -45,6 +46,7 @@ ro:{
 hu:{
   titleLogin:'Belépés – DreamJobs.ro', titleReg:'Regisztráció – DreamJobs.ro', langLabel:'Nyelv',
   navLabel:'Főmenü', menu:'Menü', navJobs:'Állások', navCompanies:'Cégek', navBlog:'Blog', navPodcast:'Podcast', navCv:'CV-generátor', navNew:'Új', navEmployers:'Munkáltatóknak',
+  empAccess:'Munkáltatói hozzáférés', empPrices:'Árak', empPremium:'Prémium toborzás', empAward:'Lovable Workplaces díj', empLogin:'Belépés a munkáltatói fiókba', empRegister:'Munkáltatói fiók létrehozása',
   back:'Vissza', roleGroup:'Fiók típusa',
   cand:'Álláskereső', candSub:'Munkát keresek', emp:'Munkáltató', empSub:'Cégnek toborzok',
   or:'vagy e-mail-címmel', email:'E-mail-cím', pass:'Jelszó', showPw:'Jelszó megjelenítése', hidePw:'Jelszó elrejtése',
@@ -79,6 +81,7 @@ hu:{
 en:{
   titleLogin:'Sign in – DreamJobs.ro', titleReg:'Create account – DreamJobs.ro', langLabel:'Language',
   navLabel:'Main menu', menu:'Menu', navJobs:'Jobs', navCompanies:'Companies', navBlog:'Blog', navPodcast:'Podcast', navCv:'CV Generator', navNew:'New', navEmployers:'For employers',
+  empAccess:'Employer access', empPrices:'Prices', empPremium:'Premium recruitment', empAward:'Lovable Workplaces Award', empLogin:'Sign in to the employer account', empRegister:'Create an employer account',
   back:'Back', roleGroup:'Account type',
   cand:'Candidate', candSub:'I’m looking for a job', emp:'Employer', empSub:'I hire for a company',
   or:'or with your email address', email:'Email address', pass:'Password', showPw:'Show password', hidePw:'Hide password',

@@ -832,3 +832,31 @@ body[data-page="register"][data-role="employer"] .stage .stage-copy{max-width:ca
 @media (min-width:901px){ .top{padding-left:max(clamp(20px,4vw,64px),calc(25% - 280px))} }
 @media (max-width:900px){ .top{padding-left:max(16px,calc(50% - 280px))} }
 @media (max-width:600px){ .top{padding-left:12px} }
+
+/* "For employers" dropdown, as on the live site */
+.emp-dd{position:relative;display:flex}
+.emp-trigger,.emp-trigger-m{border:0;background:none;font:inherit;cursor:pointer;display:inline-flex;align-items:center}
+.emp-trigger{min-height:64px;padding:0 .8rem;font-size:14px;color:#E1415A;text-transform:capitalize;white-space:nowrap;transition:color .2s}
+@media (min-width:1520px){ .emp-trigger{font-size:16px} }
+.emp-trigger:hover{color:#1E2328}
+.emp-trigger svg,.emp-trigger-m svg{margin-left:2px;transition:transform .2s}
+.emp-trigger[aria-expanded="true"] svg,.emp-trigger-m[aria-expanded="true"] svg{transform:rotate(180deg)}
+.emp-pop{position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);z-index:50;width:400px;display:flex;flex-direction:column;align-items:flex-start;padding:40px 32px;background:#fff;border:1px solid #E5E7EB;border-radius:20px;white-space:normal;animation:empIn .18s var(--ease)}
+.emp-pop[hidden],.emp-sub[hidden]{display:none}
+@keyframes empIn{from{opacity:0;transform:translate(-50%,-4px)}}
+.site-nav .emp-pop a{display:block;min-height:0;padding:0;font-size:16px;color:#50555F;text-transform:none}
+.site-nav .emp-pop .emp-link{margin-bottom:20px}
+.site-nav .emp-pop .emp-strong{color:#1E2328}
+.site-nav .emp-pop .emp-link:hover{color:#1E2328}
+.emp-btn{display:flex!important;align-items:center;justify-content:center;width:100%;min-height:50px!important;padding:0 20px!important;margin-bottom:12px;border-radius:10px;font-size:14px!important;text-decoration:none;transition:background .2s,border-color .2s}
+.emp-btn:last-child{margin-bottom:0}
+.emp-btn-o{border:1px solid #CDD2E1;background:#fff;color:#1E2328!important}
+.emp-btn-o:hover{border-color:#9CA3AF}
+.emp-btn-r{background:#E1415A;color:#fff!important}
+.emp-btn-r:hover{background:#C8324B}
+.site-menu .emp-trigger-m{justify-content:space-between;width:100%;min-height:48px;padding:0 4px;font-size:17px;font-weight:500;color:#E1415A;text-transform:capitalize}
+.emp-sub{display:flex;flex-direction:column;padding:4px 4px 8px 16px}
+.site-menu .emp-sub a.emp-link{min-height:44px;font-size:15px;font-weight:400;color:#50555F;border-bottom:0}
+.site-menu .emp-sub .emp-strong{color:#1E2328}
+.site-menu .emp-sub .emp-btn{max-width:335px;margin-top:8px;margin-bottom:0;border-bottom:1px solid #CDD2E1;font-weight:500}
+.site-menu .emp-sub .emp-btn-r{border-bottom:0}

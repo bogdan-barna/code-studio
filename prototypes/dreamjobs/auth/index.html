@@ -6,7 +6,7 @@
 <title>Autentificare – DreamJobs.ro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/auth.css?v=111">
+<link rel="stylesheet" href="assets/auth.css?v=112">
 <script>(function(){var q=new URLSearchParams(location.search).get("colors");if(q)localStorage.setItem("dj-colors",q);if((q||localStorage.getItem("dj-colors"))!=="classic")document.documentElement.classList.add("swap");var b=new URLSearchParams(location.search).get("bg");if(b)localStorage.setItem("dj-bg",b);var bv=b||localStorage.getItem("dj-bg")||"fade";if(bv==="charcoal")document.documentElement.classList.add("charcoal");if(bv&&bv!=="color")document.documentElement.classList.add("bg-"+bv);})();</script>
 </head>
 <body data-role="candidate">
@@ -20,7 +20,16 @@
     <a data-dj-href="blog" href="https://dreamjobs.ro/ro/blog" data-i="navBlog"></a>
     <a data-dj-href="podcasts" href="https://dreamjobs.ro/ro/podcasts" data-i="navPodcast"></a>
     <a class="nav-new" data-dj-href="cv-generator" href="https://dreamjobs.ro/ro/cv-generator"><span class="new-badge" data-i="navNew"></span><span data-i="navCv"></span></a>
-    <a class="nav-emp" data-dj-href="business/prices" href="https://dreamjobs.ro/ro/business/prices"><span data-i="navEmployers"></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+    <div class="emp-dd" data-emp><button type="button" class="nav-emp emp-trigger" aria-expanded="false" aria-controls="empPop"><span data-i="navEmployers"></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="emp-pop" id="empPop" hidden>
+        <a class="emp-link" data-dj-tpl="https://dashboard.dreamjobs.ro/{lang}/business" href="https://dashboard.dreamjobs.ro/ro/business" target="_blank" rel="noopener" data-i="empAccess"></a>
+        <a class="emp-link emp-strong" data-dj-href="business/prices" href="https://dreamjobs.ro/ro/business/prices" data-i="empPrices"></a>
+        <a class="emp-link" href="https://talent360.dreamjobs.ro/" target="_blank" rel="noopener" data-i="empPremium"></a>
+        <a class="emp-link" href="https://lovableworkplaces.ro/" target="_blank" rel="noopener" data-i="empAward"></a>
+        <a class="emp-btn emp-btn-o" data-dj-tpl="https://dashboard.dreamjobs.ro/{lang}" href="https://dashboard.dreamjobs.ro/ro" target="_blank" rel="noopener" data-i="empLogin"></a>
+        <a class="emp-btn emp-btn-r" data-dj-tpl="https://dashboard.dreamjobs.ro/{lang}/register" href="https://dashboard.dreamjobs.ro/ro/register" target="_blank" rel="noopener" data-i="empRegister"></a>
+      </div>
+    </div>
   </nav>
   <div class="lang" data-lang><button type="button" class="lang-btn" aria-haspopup="menu" aria-expanded="false" data-i-attr="aria-label:langLabel"><img class="flag" src="assets/flag-ro.svg" alt=""><svg class="caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="lang-pop" role="menu" hidden></div></div>
   </div>
@@ -32,7 +41,15 @@
     <a data-dj-href="blog" href="https://dreamjobs.ro/ro/blog" data-i="navBlog"></a>
     <a data-dj-href="podcasts" href="https://dreamjobs.ro/ro/podcasts" data-i="navPodcast"></a>
     <a data-dj-href="cv-generator" href="https://dreamjobs.ro/ro/cv-generator"><span data-i="navCv"></span><span class="new-badge" data-i="navNew"></span></a>
-    <a class="nav-emp" data-dj-href="business/prices" href="https://dreamjobs.ro/ro/business/prices" data-i="navEmployers"></a>
+    <button type="button" class="nav-emp emp-trigger-m" aria-expanded="false" aria-controls="empSub"><span data-i="navEmployers"></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="emp-sub" id="empSub" hidden>
+      <a class="emp-link" data-dj-tpl="https://dashboard.dreamjobs.ro/{lang}/business" href="https://dashboard.dreamjobs.ro/ro/business" target="_blank" rel="noopener" data-i="empAccess"></a>
+      <a class="emp-link emp-strong" data-dj-href="business/prices" href="https://dreamjobs.ro/ro/business/prices" data-i="empPrices"></a>
+      <a class="emp-link" href="https://talent360.dreamjobs.ro/" target="_blank" rel="noopener" data-i="empPremium"></a>
+      <a class="emp-link" href="https://lovableworkplaces.ro/" target="_blank" rel="noopener" data-i="empAward"></a>
+      <a class="emp-btn emp-btn-o" data-dj-tpl="https://dashboard.dreamjobs.ro/{lang}" href="https://dashboard.dreamjobs.ro/ro" target="_blank" rel="noopener" data-i="empLogin"></a>
+      <a class="emp-btn emp-btn-r" data-dj-tpl="https://dashboard.dreamjobs.ro/{lang}/register" href="https://dashboard.dreamjobs.ro/ro/register" target="_blank" rel="noopener" data-i="empRegister"></a>
+    </div>
   </div>
 </header>
 
@@ -244,6 +261,6 @@
 
 <script>window.AUTH_PAGE = "login";</script>
 <script src="assets/i18n.js?v=108"></script>
-<script src="assets/auth.js?v=111"></script>
+<script src="assets/auth.js?v=112"></script>
 </body>
 </html>
