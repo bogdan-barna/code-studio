@@ -68,7 +68,7 @@ if(burger && siteMenu){
   burger.addEventListener('click', ()=>openMenu(siteMenu.hidden));
   document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !siteMenu.hidden){ openMenu(false); burger.focus(); } });
   document.addEventListener('click', e=>{ if(!siteMenu.hidden && !siteMenu.contains(e.target) && !burger.contains(e.target)) openMenu(false); });
-  matchMedia('(min-width:1101px)').addEventListener('change', e=>{ if(e.matches) openMenu(false); });
+  matchMedia('(min-width:1160px)').addEventListener('change', e=>{ if(e.matches) openMenu(false); });
 }
 
 // language menu in the header (flag button + list, like the main site)
