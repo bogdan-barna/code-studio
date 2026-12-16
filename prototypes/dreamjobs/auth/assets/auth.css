@@ -827,3 +827,8 @@ body[data-page="register"][data-role="employer"] .stage .stage-copy{max-width:ca
   body[data-page="register"][data-role] .stage .perks li{font-size:15px}
   body[data-page="register"][data-role="employer"] .stage .stage-copy{max-width:calc(100% - 230px)}
 }
+
+/* the logo starts where the form box starts (box: max 560px, centred in the left half) */
+@media (min-width:901px){ .top{padding-left:max(clamp(20px,4vw,64px),calc(25% - 280px))} }
+@media (max-width:900px){ .top{padding-left:max(16px,calc(50% - 280px))} }
+@media (max-width:600px){ .top{padding-left:12px} }
