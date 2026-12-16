@@ -55,7 +55,20 @@ function paintStatic(){
   hi.className = 'hi'; hi.setAttribute('aria-hidden','true');
   group.querySelectorAll('[data-role-btn]').forEach(b=>{ const s=document.createElement('span'); s.innerHTML=b.innerHTML; hi.appendChild(s); });
   group.appendChild(hi);
+  // header links go to the live site, in the chosen language
+  document.querySelectorAll('[data-dj-href]').forEach(a=>{ a.href = 'https://dreamjobs.ro/'+lang+(a.dataset.djHref ? '/'+a.dataset.djHref : ''); });
   paintLangMenu();
+}
+
+// small-screen menu with the same site links
+const burger = document.querySelector('.burger');
+const siteMenu = document.getElementById('siteMenu');
+function openMenu(open){ siteMenu.hidden = !open; burger.setAttribute('aria-expanded', open); }
+if(burger && siteMenu){
+  burger.addEventListener('click', ()=>openMenu(siteMenu.hidden));
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !siteMenu.hidden){ openMenu(false); burger.focus(); } });
+  document.addEventListener('click', e=>{ if(!siteMenu.hidden && !siteMenu.contains(e.target) && !burger.contains(e.target)) openMenu(false); });
+  matchMedia('(min-width:1101px)').addEventListener('change', e=>{ if(e.matches) openMenu(false); });
 }
 
 // language menu in the header (flag button + list, like the main site)
