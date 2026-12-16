@@ -860,3 +860,49 @@ body[data-page="register"][data-role="employer"] .stage .stage-copy{max-width:ca
 .site-menu .emp-sub .emp-strong{color:#1E2328}
 .site-menu .emp-sub .emp-btn{max-width:335px;margin-top:8px;margin-bottom:0;border-bottom:1px solid #CDD2E1;font-weight:500}
 .site-menu .emp-sub .emp-btn-r{border-bottom:0}
+
+/* footer, as on the live site */
+.site-foot{background:#fff;border-top:10px solid #E1415A;position:relative;z-index:1}
+.ft{max-width:1400px;margin:0 auto;padding:28px 28px 0;color:#1E2328}
+.ft h6{margin:0;font-weight:400}
+.ft-brand{max-width:none}
+.ft-logo{display:block;max-width:170px;margin-bottom:8px}
+.ft-logo img{display:block;height:36px;width:auto;max-width:none}
+.ft-brand h6{margin-top:20px;font-size:16px;line-height:24px;color:#1E2328}
+.ft-brand p{margin:12px 0 0;font-size:14px;line-height:1.5;color:#969BA5}
+.ft-hub img{display:block;width:229px;max-width:100%;height:auto;margin:0 auto}
+.ft-pay img{display:block;width:100%;max-width:150px;height:auto;margin:8px auto 0}
+.ft-col{display:none}
+.ft-col h6{margin-bottom:8px;font-size:14px;line-height:48px;color:#969BA5}
+.ft-col h6.ft-sub{margin-top:8px}
+.ft-col a{display:block;padding:12px 0;margin-right:24px;font-size:14px;line-height:20px;color:#1E2328;text-decoration:none;text-transform:capitalize;transition:color .2s}
+.ft-col a:hover{color:#50555F}
+.ft-soc{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-bottom:24px}
+.ft-soc a{padding:0;margin:0;transition:opacity .2s}
+.ft-soc a:hover{opacity:.8}
+.ft-soc img{display:block;width:32px;height:32px}
+.ft-bar{background:#E1415A;color:#fff}
+.ft-bar-in{max-width:1400px;margin:0 auto;display:flex;align-items:center;padding:28px}
+.ft-bar svg{flex:none;margin-right:48px}
+.ft-legal{margin-left:auto;display:flex;flex-direction:column;align-items:flex-start}
+.ft-legal a{margin-right:8px;font-size:12px;line-height:20px;color:#fff;text-decoration:none;transition:color .2s}
+.ft-legal a:hover{color:#50555F}
+@media (min-width:740px){
+  .ft{display:flex;flex-wrap:wrap;justify-content:center;padding:64px 28px}
+  .ft-brand{flex:0 0 320px;margin:0 16px}
+  .ft-legal{flex-direction:row;align-items:center}
+}
+@media (min-width:1160px){
+  .ft{max-width:min(1400px,calc(100% - 120px));justify-content:space-between}
+  .ft-brand{margin:0}
+  .ft-logo{max-width:235px}
+  .ft-logo img{height:48px}
+  .ft-hub img{margin-top:24px}
+  .ft-pay img{margin-top:40px}
+  .ft-col{display:block}
+  .ft-col:nth-child(2){margin:0 16px 0 32px}
+  .ft-col:nth-child(n+3){margin:0 32px 0 16px}
+  .ft-bar-in{padding:28px 56px}
+  .ft-legal a{margin-right:24px}
+}
+html:lang(hu) .ft-col a{text-transform:none}
