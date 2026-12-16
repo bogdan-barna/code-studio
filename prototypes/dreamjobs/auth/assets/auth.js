@@ -57,6 +57,7 @@ function paintStatic(){
   group.appendChild(hi);
   // header links go to the live site, in the chosen language
   document.querySelectorAll('[data-dj-href]').forEach(a=>{ a.href = 'https://dreamjobs.ro/'+lang+(a.dataset.djHref ? '/'+a.dataset.djHref : ''); });
+  document.querySelectorAll('[data-dj-tpl]').forEach(a=>{ a.href = a.dataset.djTpl.replace('{lang}', lang); });
   paintLangMenu();
 }
 
@@ -70,6 +71,21 @@ if(burger && siteMenu){
   document.addEventListener('click', e=>{ if(!siteMenu.hidden && !siteMenu.contains(e.target) && !burger.contains(e.target)) openMenu(false); });
   matchMedia('(min-width:1160px)').addEventListener('change', e=>{ if(e.matches) openMenu(false); });
 }
+
+// "For employers" dropdown (desktop) and its fold-out in the small-screen menu
+const empBox = document.querySelector('[data-emp]');
+const empBtn = empBox && empBox.querySelector('.emp-trigger');
+const empPop = empBox && empBox.querySelector('.emp-pop');
+function openEmp(open){ empPop.hidden = !open; empBtn.setAttribute('aria-expanded', open); }
+if(empBox){
+  empBtn.addEventListener('click', ()=>openEmp(empPop.hidden));
+  document.addEventListener('click', e=>{ if(!empPop.hidden && !empBox.contains(e.target)) openEmp(false); });
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !empPop.hidden){ openEmp(false); empBtn.focus(); } });
+  empBox.addEventListener('focusout', e=>{ if(!empBox.contains(e.relatedTarget)) openEmp(false); });
+}
+const empBtnM = document.querySelector('.emp-trigger-m');
+const empSub = document.getElementById('empSub');
+if(empBtnM && empSub) empBtnM.addEventListener('click', ()=>{ const open = empSub.hidden; empSub.hidden = !open; empBtnM.setAttribute('aria-expanded', open); });
 
 // language menu in the header (flag button + list, like the main site)
 const langBox = document.querySelector('[data-lang]');
