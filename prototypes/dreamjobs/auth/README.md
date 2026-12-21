@@ -67,6 +67,8 @@ auth/
 └── design/
     ├── index.html          Design system page (live on Vercel, see above)
     ├── img/                Showcase card scenes used by the design system page
+    ├── favicon.ico, favicon.png   DreamJobs.ro favicon used by the design page
+    ├── dreamjobs-auth-graphics.zip   Every SVG and the logo in one download
     ├── tokens.json         Design tokens (colour, type, size, shadow, motion)
     └── tokens.css          The same as CSS custom properties
 ```
