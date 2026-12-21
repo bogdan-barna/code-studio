@@ -22,6 +22,9 @@ export function setLang(l) {
   if (l === lang.value || !UI[l]) return;
   lang.value = l;
   try { localStorage.setItem('dj-lang', l); } catch (e) {}
+  // a ?lang= in the address would win over the choice on the next reload, so keep it in step
+  const url = new URL(location.href);
+  if (url.searchParams.has('lang')) { url.searchParams.set('lang', l); history.replaceState(null, '', url); }
 }
 
 /* ---- role: candidate | employer ----
@@ -44,6 +47,12 @@ export function setRole(next) {
   try { localStorage.setItem('dj-role', next); } catch (e) {}
   history.replaceState(null, '', '#' + next);
 }
+
+/* #candidate / #employer typed into the address bar (or a link to the same page) switch the role too */
+addEventListener('hashchange', () => {
+  const h = location.hash.slice(1);
+  if (PAGE.ro[h]) setRole(h);
+});
 
 /* texts that change with the role (heading, lede, button, perks …) */
 export const copy = computed(() => PAGE[lang.value][copyRole.value]);
