@@ -58,7 +58,7 @@ auth/
 │   │   ├── map-data.js     Dots of the Romania map
 │   │   └── components/     Vue components (see docs/02-components.md)
 │   ├── vendor/vue.esm-browser.prod.js   Vue 3.5 (stored locally, not from a CDN)
-│   └── *.svg, *.png        Illustrations, icons, flags, logo
+│   └── *.svg, *.png, favicon.ico   Illustrations, icons, flags, logo, DreamJobs.ro favicon
 ├── docs/
 │   ├── 01-design-system.md Colour, type, spacing, shapes, motion, voice, accessibility
 │   ├── 02-components.md    Anatomy, states and files of every UI element
@@ -67,7 +67,6 @@ auth/
 └── design/
     ├── index.html          Design system page (live on Vercel, see above)
     ├── img/                Showcase card scenes used by the design system page
-    ├── favicon.ico, favicon.png   DreamJobs.ro favicon used by the design page
     ├── dreamjobs-auth-graphics.zip   Every SVG and the logo in one download
     ├── tokens.json         Design tokens (colour, type, size, shadow, motion)
     └── tokens.css          The same as CSS custom properties
