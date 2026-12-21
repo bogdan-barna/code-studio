@@ -1,13 +1,13 @@
 /* Texts for the DreamJobs login + register prototypes, in Romanian, Hungarian and English.
-   UI: static strings, referenced from the pages with data-i / data-i-attr / data-i-html / data-i-msg.
+   UI: static strings, read in the components with t(key) (also used for validation messages and aria labels).
    PAGES: the strings that change with the chosen role, per page and language. */
-window.LANGS = [
+export const LANGS = [
   {id:'ro', name:'Română',  flag:'assets/flag-ro.svg'},
   {id:'hu', name:'Magyar',  flag:'assets/flag-hu.svg'},
   {id:'en', name:'English', flag:'assets/flag-en.svg'}
 ];
 
-window.UI = {
+export const UI = {
 ro:{
   titleLogin:'Autentificare – DreamJobs.ro', titleReg:'Creează cont – DreamJobs.ro', langLabel:'Limba',
   navLabel:'Meniu principal', menu:'Meniu', navJobs:'Joburi', navCompanies:'Companii', navBlog:'Blog', navPodcast:'Podcast', navCv:'CV-Generator', navNew:'Nou', navEmployers:'Pentru angajatori',
@@ -21,7 +21,7 @@ ro:{
   company:'Numele companiei', companyMsg:'Scrie numele companiei.', last:'Nume', lastMsg:'Scrie numele.', first:'Prenume', firstMsg:'Scrie prenumele.',
   rulesAria:'Cerințe pentru parolă', rLen:'Cel puțin 8 caractere', rUp:'Literă mare', rLow:'Literă mică', rNum:'Număr', rSym:'Caracter special',
   pass2:'Confirmă parola', termsMsg:'Ca să continui, acceptă termenii și condițiile.',
-  termsHtml:'Accept <a href="#" onclick="return false">termenii și condițiile generale de utilizare</a>.',
+  termsHtml:'Accept <a href="#">termenii și condițiile generale de utilizare</a>.',
   emailEmpty:'Scrie adresa de e-mail.', emailBad:'Adresa pare incompletă, de exemplu nume@exemplu.ro.',
   strongEmpty:'Alege o parolă.', strongBad:'Parola nu bifează încă toate cerințele de mai jos.',
   matchEmpty:'Scrie parola din nou.', matchBad:'Parolele nu sunt la fel.', proto:'Prototip: formularul nu este conectat încă.',
@@ -56,7 +56,7 @@ hu:{
   company:'Cégnév', companyMsg:'Írd be a cég nevét.', last:'Vezetéknév', lastMsg:'Írd be a vezetékneved.', first:'Keresztnév', firstMsg:'Írd be a keresztneved.',
   rulesAria:'Jelszókövetelmények', rLen:'Legalább 8 karakter', rUp:'Nagybetű', rLow:'Kisbetű', rNum:'Szám', rSym:'Speciális karakter',
   pass2:'Jelszó megerősítése', termsMsg:'A folytatáshoz fogadd el a felhasználási feltételeket.',
-  termsHtml:'Elfogadom az <a href="#" onclick="return false">általános felhasználási feltételeket</a>.',
+  termsHtml:'Elfogadom az <a href="#">általános felhasználási feltételeket</a>.',
   emailEmpty:'Írd be az e-mail-címed.', emailBad:'A cím hiányosnak tűnik, például nev@pelda.hu.',
   strongEmpty:'Válassz jelszót.', strongBad:'A jelszó még nem teljesíti az összes alábbi követelményt.',
   matchEmpty:'Írd be újra a jelszót.', matchBad:'A két jelszó nem egyezik.', proto:'Prototípus: az űrlap még nincs bekötve.',
@@ -91,7 +91,7 @@ en:{
   company:'Company name', companyMsg:'Enter the company name.', last:'Last name', lastMsg:'Enter your last name.', first:'First name', firstMsg:'Enter your first name.',
   rulesAria:'Password requirements', rLen:'At least 8 characters', rUp:'Uppercase letter', rLow:'Lowercase letter', rNum:'Number', rSym:'Special character',
   pass2:'Confirm password', termsMsg:'To continue, accept the terms and conditions.',
-  termsHtml:'I accept the <a href="#" onclick="return false">general terms and conditions of use</a>.',
+  termsHtml:'I accept the <a href="#">general terms and conditions of use</a>.',
   emailEmpty:'Enter your email address.', emailBad:'The address looks incomplete, for example name@example.com.',
   strongEmpty:'Choose a password.', strongBad:'The password doesn’t meet all the requirements below yet.',
   matchEmpty:'Enter the password again.', matchBad:'The passwords don’t match.', proto:'Prototype: the form isn’t connected yet.',
@@ -115,7 +115,7 @@ en:{
 }
 };
 
-window.PAGES = {
+export const PAGES = {
 login:{
   ro:{
     candidate:{lede:'Intră în cont ca să aplici și să urmărești aplicările tale.', reg:'Creează cont', submit:'Intră în cont',
