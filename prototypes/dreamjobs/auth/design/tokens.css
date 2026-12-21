@@ -1,0 +1,79 @@
+/* DreamJobs auth – design tokens (generated from tokens.json). Docs: ../docs/01-design-system.md */
+:root{
+  --dj-ink:#1E2328;
+  --dj-ink2:#1B1F27;
+  --dj-muted:#50555F;
+  --dj-mu:#6B7280;
+  --dj-line:#CDD2E1;
+  --dj-ln:#EEF0F4;
+  --dj-track:#EEF1F6;
+  --dj-field:#FFFFFF;
+  --dj-card-bg:#F4F7FD;
+  --dj-card-border:#E6EBF5;
+  --dj-placeholder:#9AA1AE;
+  --dj-ok:#14804A;
+  --dj-err:#C42B3C;
+  --dj-brand-pink:#E1415A;
+  --dj-brand-pink-dark:#C8324B;
+  --dj-font:Poppins, system-ui, sans-serif;
+  --dj-fs-display:clamp(36px, 3.3vw, 50px);
+  --dj-fs-h1:30px;
+  --dj-fs-perk:18px;
+  --dj-fs-body:16px;
+  --dj-fs-button:16px;
+  --dj-fs-code-button:15px;
+  --dj-fs-role-label:15px;
+  --dj-fs-social:14px;
+  --dj-fs-nav:14px;
+  --dj-fs-meta:13px;
+  --dj-fs-badge:11px;
+  --dj-fs-new-badge:9px;
+  --dj-space-1:4px;
+  --dj-space-1_5:6px;
+  --dj-space-2:8px;
+  --dj-space-2_5:10px;
+  --dj-space-3:12px;
+  --dj-space-3_5:14px;
+  --dj-space-4:16px;
+  --dj-space-4_5:18px;
+  --dj-space-5:20px;
+  --dj-space-6:24px;
+  --dj-space-7:28px;
+  --dj-space-8:32px;
+  --dj-space-9_5:38px;
+  --dj-radius-xs:3px;
+  --dj-radius-sm:9px;
+  --dj-radius-md:12px;
+  --dj-radius-role:14px;
+  --dj-radius-popover:18px;
+  --dj-radius-showcase:20px;
+  --dj-radius-card:24px;
+  --dj-radius-pill:999px;
+  --dj-h-header:75px;
+  --dj-h-input:56px;
+  --dj-h-button-primary:52px;
+  --dj-h-button-code:50px;
+  --dj-h-button-social:48px;
+  --dj-h-form-max:560px;
+  --dj-h-showcase:300px;
+  --dj-shadow-popover:0 18px 40px rgba(18,29,36,.14);
+  --dj-shadow-showcase:0 24px 50px -20px rgba(30,35,40,.28), 0 0 0 1px rgba(30,35,40,.06);
+  --dj-ease:cubic-bezier(.22,.8,.24,1);
+  --dj-role-color:480ms;
+  --dj-copy-delay:180ms;
+  --dj-copy-fade:200ms;
+  --dj-reveal:380ms;
+  --dj-showcase-step:4000ms;
+  --dj-submit-busy:1200ms;
+}
+/* swap scheme, candidate */
+html.swap [data-role="candidate"]{--dj-accent:#FB3C59;--dj-accent-h:#E42D4A;--dj-accent-soft:#FDECEF;--dj-stage:#FB3C59;--dj-stage-disc:#FF5470;}
+/* swap scheme, employer */
+html.swap [data-role="employer"]{--dj-accent:#2B64FF;--dj-accent-h:#1F52E6;--dj-accent-soft:#E9F0FC;--dj-stage:#2B64FF;--dj-stage-disc:#3D72FF;}
+/* classic scheme, candidate */
+html:not(.swap) [data-role="candidate"]{--dj-accent:#1E64E1;--dj-accent-h:#1752BE;--dj-accent-soft:#E9F0FC;--dj-stage:#1E64E1;--dj-stage-disc:#3A78EA;}
+/* classic scheme, employer */
+html:not(.swap) [data-role="employer"]{--dj-accent:#E1415A;--dj-accent-h:#C8324B;--dj-accent-soft:#FDECEF;--dj-stage:#E1415A;--dj-stage-disc:#E85A70;}
+/* primary button shadow follows the role colour */
+:root,[data-role]{--dj-shadow-primary:0 6px 18px color-mix(in srgb,var(--dj-accent) 28%,transparent)}
+/* breakpoints (for reference; CSS variables cannot be used in @media): xl 1520px, nav-collapse 1159px, role-compact 1200px, md 1100px, stage-hidden 900px, mobile 600px, xs 420px */
