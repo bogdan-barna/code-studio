@@ -1,201 +1,201 @@
 # 01 – Design system
 
-A DreamJobs bejelentkezési és regisztrációs felületének vizuális szabályai. Minden érték a működő
-oldalról van lemérve (1440 px széles nézet, alapbeállítás), nem tervezői becslés. A gépi formájuk:
-[`../design/tokens.json`](../design/tokens.json) és [`../design/tokens.css`](../design/tokens.css).
-Vizuálisan: [`../design/style-guide.html`](../design/style-guide.html).
+The visual rules of the DreamJobs login and registration screens. Every value was measured on the working
+page (1440 px wide viewport, default settings), not estimated from a mockup. Machine-readable versions:
+[`../design/tokens.json`](../design/tokens.json) and [`../design/tokens.css`](../design/tokens.css).
+Visual version: [`../design/index.html`](../design/index.html) (live: https://codestudiohub.vercel.app/prototypes/dreamjobs/auth/design/).
 
-## Alapelvek
+## Principles
 
-1. **Egy belépés, két ajtó.** Jelölt és munkáltató ugyanazon az oldalon lép be. A szerepváltó nem új oldalt
-   tölt be: átszínezi a felületet, és lecseréli a szövegeket, az illusztrációt és a bemutatókártyát.
-   A választás mindig látható, és egy kattintással vissza lehet váltani.
-2. **A szín jelzi, ki vagy.** A szerepszín (accent) az egyetlen erős szín az oldalon. Az elsődleges gomb,
-   a fókusz, a kiválasztott állapot és a jobb oldali színpad viseli. Minden más semleges.
-3. **Nyugodt, egyenes hang.** Rövid mondatok, felszólítás helyett ajánlat. Nincs felkiáltójel-halmozás,
-   nincs marketingszöveg az űrlap mellett.
-4. **Az űrlap a főszereplő.** A bal oldali oszlop fehér és egyszerű. A színes, mozgó rész a jobb oldali
-   színpadra került, mobilon el is tűnik.
-5. **Mindhárom nyelv egyenrangú.** A román az alap, a magyar és az angol szöveg nem fordítás-utánzat,
-   hanem saját megfogalmazás. A felületnek a leghosszabb (általában a román) szöveggel is ki kell férnie.
+1. **One login, two doors.** Candidates and employers sign in on the same page. The role switch does not load
+   a new page: it recolours the interface and swaps the copy, the illustration and the showcase card.
+   The choice is always visible and can be undone with one click.
+2. **Colour tells you who you are.** The role colour (accent) is the only strong colour on the page. The primary
+   button, focus, selected states and the right-hand stage carry it. Everything else is neutral.
+3. **Calm, direct voice.** Short sentences, an offer rather than a command. No stacked exclamation marks,
+   no marketing copy next to the form.
+4. **The form is the lead.** The left column is white and simple. The colourful, moving part lives on the
+   right-hand stage, which disappears on mobile.
+5. **All three languages are equal.** Romanian is the default; the Hungarian and English copy is written for its
+   readers, not translated word for word. The layout must fit the longest text (usually Romanian).
 
-## Színek
+## Colour
 
-### Semleges színek (mindkét szerepnél ugyanaz)
+### Neutrals (same for both roles)
 
-| Token | Érték | Mire |
+| Token | Value | Use |
 |---|---|---|
-| `--ink` | `#1E2328` | Címek, törzsszöveg, mezőérték |
-| `--ink2` | `#1B1F27` | Bemutatókártya szövege |
-| `--muted` | `#50555F` | Alcím, segédszöveg, linkek nyugalmi állapotban |
-| `--mu` | `#6B7280` | Kártyák másodlagos szövege |
-| `--line` | `#CDD2E1` | Mezők kerete |
-| `--ln` | `#EEF0F4` | Kártyán belüli elválasztók |
-| `--track` | `#EEF1F6` | Szerepváltó háttere, folyamatsávok |
-| `--field` | `#FFFFFF` | Mezők háttere |
-| űrlapkártya háttere | `#F4F7FD` | A bejelentkezési/regisztrációs doboz |
-| űrlapkártya kerete | `#E6EBF5` | |
-| `--ok` | `#14804A` | Teljesült jelszószabály, siker |
-| `--err` | `#C42B3C` | Hibaüzenet, hibás mező kerete |
+| `--ink` | `#1E2328` | Headings, body text, field values |
+| `--ink2` | `#1B1F27` | Showcase card text |
+| `--muted` | `#50555F` | Subtitle, helper text, links at rest |
+| `--mu` | `#6B7280` | Secondary text on cards |
+| `--line` | `#CDD2E1` | Field borders |
+| `--ln` | `#EEF0F4` | Dividers inside cards |
+| `--track` | `#EEF1F6` | Role switch track, progress bars |
+| `--field` | `#FFFFFF` | Field background |
+| form card background | `#F4F7FD` | The login / registration panel |
+| form card border | `#E6EBF5` | |
+| `--ok` | `#14804A` | Met password rule, success |
+| `--err` | `#C42B3C` | Error message, invalid field border |
 
-### Szerepszínek
+### Role colours
 
-Az alapbeállítás a „swap” séma (`html.swap`): **jelölt = piros, munkáltató = kék**.
-A `?colors=classic` a régi sémát adja vissza.
+The default is the "swap" scheme (`html.swap`): **candidate = red, employer = blue**.
+`?colors=classic` brings back the old scheme.
 
-| Token | Jelölt (alap) | Munkáltató (alap) | Jelölt (classic) | Munkáltató (classic) |
+| Token | Candidate (default) | Employer (default) | Candidate (classic) | Employer (classic) |
 |---|---|---|---|---|
 | `--accent` | `#FB3C59` | `#2B64FF` | `#1E64E1` | `#E1415A` |
 | `--accent-h` (hover) | `#E42D4A` | `#1F52E6` | `#1752BE` | `#C8324B` |
 | `--accent-soft` | `#FDECEF` | `#E9F0FC` | `#E9F0FC` | `#FDECEF` |
 | `--stage` | `#FB3C59` | `#2B64FF` | `#1E64E1` | `#E1415A` |
-| `--stage-disc` (korong a figura mögött) | `#FF5470` | `#3D72FF` | `#3A78EA` | `#E85A70` |
+| `--stage-disc` (disc behind the figure) | `#FF5470` | `#3D72FF` | `#3A78EA` | `#E85A70` |
 
-A fejléc a dreamjobs.ro élő oldalának rózsaszínét használja (`#E1415A`, sötétebb árnyalat `#C8324B`): a menüpontok hover színe, a munkáltatói menü felirata, a „NOU” jelzés és a munkáltatói menü piros gombja. Ez szerepváltáskor sem változik.
+The header uses the pink of the live dreamjobs.ro site (`#E1415A`, darker shade `#C8324B`): menu hover colour,
+the employer menu label, the "NOU" badge and the red button in the employer menu. It does not change with the role.
 
-Szerepszínhez kötött kiegészítők a bemutatókártyán: `--r` (= accent), `--rs` (halvány háttér),
-`--rb` (halvány keret), `--rbg` (nagyon halvány háttér).
+Role-bound helpers on the showcase card: `--r` (= accent), `--rs` (light fill), `--rb` (light border),
+`--rbg` (very light fill).
 
-### A színpad háttérváltozatai (`?bg=`)
+### Stage background variants (`?bg=`)
 
-| Változat | Leírás |
+| Variant | Description |
 |---|---|
-| `fade` (alap) | Felül teli szerepszín, lefelé fehérbe fakul. A korong fehér, 45 %-os. |
-| `color` | Teli szerepszín, finom átlós fénnyel. |
-| `pastel` | 9 %-os szerepszín fehéren, sötét szöveggel. A pipák teli szerepszínűek. |
-| `muted` | A szerepszín 80 %-ban, a maradék grafit (`#1E2328`). Visszafogottabb. |
-| `charcoal` | Jelöltnél grafit színpad (`#1E2328`) szerepszínű fénnyel; munkáltatónál marad a `color`. |
+| `fade` (default) | Solid role colour at the top, fading to white towards the bottom. The disc is 45 % white. |
+| `color` | Solid role colour with a soft diagonal light. |
+| `pastel` | 9 % role colour on white, dark text. The check marks are solid role colour. |
+| `muted` | 80 % role colour mixed with charcoal (`#1E2328`). Quieter. |
+| `charcoal` | Candidate: charcoal stage (`#1E2328`) lit with the role colour. Employer: same as `color`. |
 
-## Tipográfia
+## Typography
 
-Egyetlen betűcsalád: **Poppins** (Google Fonts, 400 / 500 / 600), tartalék: `system-ui, sans-serif`.
+One family: **Poppins** (Google Fonts, 400 / 500 / 600), fallback `system-ui, sans-serif`.
 
-| Szerep | Méret / sormagasság | Vastagság | Megjegyzés |
+| Role | Size / line height | Weight | Note |
 |---|---|---|---|
-| Színpad címe (h2) | `clamp(36px, 3.3vw, 50px)` / 1.12 | 600 | 1440 px-en 47.5 px; regisztrációnál kisebb (38.9 px) |
-| Űrlap címe (h1) | 30 px / 1.15 | 600 | „Bine ai venit” / „Üdvözlünk!” / „Welcome” |
-| Előnyök listája | 18 px / 1.55 | 400 | regisztrációnál 16 px |
-| Törzsszöveg, mezők | 16 px / 1.55 | 400 | |
-| Elsődleges gomb | 16 px | 600 | |
-| Kódos belépés gomb | 15 px | 600 | |
-| Szerepváltó felirat | 15 px | 600 | |
-| Közösségi gombok | 14 px | 500 | |
-| Fejléc menüpontok | 14 px | 400 | |
-| Segédszöveg, hibaüzenet, lábléc | 13 px | 400 | |
-| Címke (badge) | 11 px | 600 | nagybetűs |
-| „NOU” jelzés | 9 px | 600 | a fejléc menüben |
+| Stage heading (h2) | `clamp(36px, 3.3vw, 50px)` / 1.12 | 600 | 47.5 px at 1440 px; smaller on registration (38.9 px) |
+| Form heading (h1) | 30 px / 1.15 | 600 | "Bine ai venit" / "Üdvözlünk!" / "Welcome" |
+| Perks list | 18 px / 1.55 | 400 | 16 px on registration |
+| Body, fields | 16 px / 1.55 | 400 | |
+| Primary button | 16 px | 600 | |
+| Email-code button | 15 px | 600 | |
+| Role switch label | 15 px | 600 | |
+| Social buttons | 14 px | 500 | |
+| Header menu items | 14 px | 400 | |
+| Helper text, errors, footer | 13 px | 400 | |
+| Badge | 11 px | 600 | upper case |
+| "NOU" badge | 9 px | 600 | in the header menu |
 
-Szabály: oldalanként legfeljebb három vastagság (400, 500, 600). Dőlt betű nincs.
+Rule: at most three weights per page (400, 500, 600). No italics.
 
-## Térközök
+## Spacing
 
-4-es alapú lépcső, a leggyakoribb értékek: **4 · 6 · 8 · 10 · 12 · 14 · 16 · 18 · 20 · 24 · 28 · 32 · 38**.
+A 4-based scale; the most common values: **4 · 6 · 8 · 10 · 12 · 14 · 16 · 18 · 20 · 24 · 28 · 32 · 38**.
 
-- Mezők közt: 14–16 px. Két mező egy sorban (`.two`): 14 px rés.
-- Űrlapkártya belső margója: 32 px fent, 38 px oldalt, 26 px lent.
-- Űrlapkártya legnagyobb szélessége: 560 px.
+- Between fields: 14–16 px. Two fields in a row (`.two`): 14 px gap.
+- Form card padding: 32 px top, 38 px sides, 26 px bottom.
+- Form card max width: 560 px.
 
-## Formák (méret és lekerekítés)
+## Shapes (size and radius)
 
-| Elem | Magasság | Lekerekítés |
+| Element | Height | Radius |
 |---|---|---|
-| Szövegmező | 56 px | 12 px |
-| Elsődleges gomb | 52 px | 12 px |
-| Kódos belépés gomb | 50 px | 12 px |
-| Közösségi gomb | 48 px | 12 px |
-| Szerepváltó | 56–64 px | 14 px (gombok: 12 px) |
-| Űrlapkártya | – | 24 px |
-| Bemutatókártya | 300 px széles, 1.3× nagyítva | 20 px |
-| Lenyíló menük | – | 18 / 20 px |
-| Fejléc | 75 px | – |
+| Text field | 56 px | 12 px |
+| Primary button | 52 px | 12 px |
+| Email-code button | 50 px | 12 px |
+| Social button | 48 px | 12 px |
+| Role switch | 56–64 px | 14 px (buttons: 12 px) |
+| Form card | – | 24 px |
+| Showcase card | 300 px wide, zoomed 1.3× | 20 px |
+| Dropdowns | – | 18 / 20 px |
+| Header | 75 px | – |
 
-## Árnyékok
+## Shadows
 
-| Név | Érték | Hol |
+| Name | Value | Where |
 |---|---|---|
-| Elsődleges gomb | `0 6px 18px` accent 28 % | Gomb nyugalmi állapotban |
-| Lenyíló menü | `0 18px 40px rgba(18,29,36,.14)` | Munkáltatói menü, nyelvválasztó |
-| Bemutatókártya | `0 24px 50px -20px rgba(30,35,40,.28)` + 1 px körvonal | Pastel háttéren |
+| Primary button | `0 6px 18px` accent at 28 % | Button at rest |
+| Dropdown | `0 18px 40px rgba(18,29,36,.14)` | Employer menu, language menu |
+| Showcase card | `0 24px 50px -20px rgba(30,35,40,.28)` + 1 px outline | On the pastel background |
 
-Mélységet elsősorban keret ad, árnyék csak a lebegő elemeken van.
+Depth comes mainly from borders; shadows are reserved for floating elements.
 
-## Töréspontok
+## Breakpoints
 
-| Szélesség | Mi változik |
+| Width | What changes |
 |---|---|
-| ≥ 1520 px | A fejléc menüpontjai 16 px-esek, a „Nu ai cont?” felirat látszik a regisztrációs gomb mellett |
-| 1160–1519 px | A fejléc felirat eltűnik; 1300 px alatt kisebb logó és margó |
-| ≤ 1159 px | A fejléc menüpontjai a hamburger menübe kerülnek |
-| ≤ 1200 px | A szerepváltó alszövege eltűnik, a gombok 56 px magasak |
-| ≤ 1100 px | A színpad egyik címkéje (chip) eltűnik, a figurák közelebb kerülnek |
-| ≤ 900 px | Egyoszlopos elrendezés, a színpad eltűnik |
-| ≤ 600 px | Mobil: teljes szélességű űrlap |
-| ≤ 420 px | Kis telefon: tömörebb szerepváltó |
+| ≥ 1520 px | Header menu items are 16 px; the "Nu ai cont?" label shows next to the sign-up button |
+| 1160–1519 px | The header label is hidden; below 1300 px smaller logo and padding |
+| ≤ 1159 px | Header menu items move into the burger menu |
+| ≤ 1200 px | The role switch sub-label is hidden, buttons become 56 px tall |
+| ≤ 1100 px | One stage chip is hidden, the figures move closer |
+| ≤ 900 px | Single column, the stage is hidden |
+| ≤ 600 px | Mobile: full-width form |
+| ≤ 420 px | Small phone: tighter role switch |
 
-A bemutatókártya nagyítása a képernyő szélessége és magassága szerint lépcsőzik: 1.3 → 1.1 (< 1600 px vagy
-< 880 px magas) → 0.92 (< 1440 / 800) → 0.82 (< 1300 / 720). Ezen felül a `useCardFit` (`StagePanel.js`)
-finomhangol, hogy a kártya ne lógjon a figurákba.
+The showcase card zoom steps down with viewport width and height: 1.3 → 1.1 (< 1600 px wide or < 880 px tall)
+→ 0.92 (< 1440 / 800) → 0.82 (< 1300 / 720). On top of that, `useCardFit` (`StagePanel.js`) fine-tunes it
+so the card never overlaps the figures.
 
-## Mozgás
+## Motion
 
-| Token | Érték |
+| Token | Value |
 |---|---|
-| `--ease` | `cubic-bezier(.22,.8,.24,1)` (gyors indulás, puha megérkezés) |
-| `--t` | `480ms` (színváltás szerepcserénél) |
+| `--ease` | `cubic-bezier(.22,.8,.24,1)` (quick start, soft landing) |
+| `--t` | `480ms` (colour change on role switch) |
 
-- **Szerepváltás:** a szín azonnal 480 ms alatt vált, a szövegek 180 ms-mal később cserélődnek
-  (rövid elhalványulás és 6 px-es elmozdulás, 200 ms).
-- **Bemutatókártya:** 4 másodpercenként új jelenet. A jelenetváltó megáll, ha a lap nincs előtérben.
-- **Felbukkanó elemek:** 300–380 ms, ugyanazzal az `--ease`-zel.
-- **Csökkentett mozgás:** `prefers-reduced-motion: reduce` esetén minden átmenet 1 ms, minden animáció
-  kikapcsol, a bemutatókártya az első jeleneten áll.
+- **Role switch:** the colour starts changing at once (480 ms); the copy swaps 180 ms later
+  (short fade with a 6 px shift, 200 ms).
+- **Showcase card:** a new scene every 4 seconds. The timer pauses while the tab is in the background.
+- **Reveals:** 300–380 ms with the same `--ease`.
+- **Reduced motion:** with `prefers-reduced-motion: reduce` every transition is 1 ms, all animations are off,
+  and the showcase card stays on its first scene.
 
-## Ikonok és illusztrációk
+## Icons and illustrations
 
-- Ikonok: soron belüli SVG, 1.8–2 px vonalvastagság, `currentColor`, 16–20 px.
-- Illusztrációk: lapos, vektoros figurák (SVG). Minden figurának van piros és kék változata, a séma
-  szerint cserélődnek. A teljes lista: [04-grafikak.md](04-grafikak.md).
-- Zászlók: SVG, 22 × 16 px, 3 px lekerekítéssel és 1 px-es halvány körvonallal.
+- Icons: inline SVG, 1.8–2 px stroke, `currentColor`, 16–20 px.
+- Illustrations: flat vector figures (SVG). Every figure has a red-scheme and a blue-scheme version, swapped by
+  colour scheme. Full list: [04-graphics.md](04-graphics.md).
+- Flags: SVG, 22 × 16 px, 3 px radius and a faint 1 px outline.
 
-## Hang és szöveg
+## Voice and copy
 
-- Tegező, barátságos, de nem bizalmaskodó („Intră în cont”, „Lépj be”, „Log in”).
-- A gombok igével kezdődnek. Nincs „OK”, „Submit”.
-- A hibaüzenet megmondja, mi a teendő („Introdu o adresă de e-mail validă”), és nem hibáztat.
-- A belépési cím semleges, mert a látogató lehet, hogy először jár itt: **Bine ai venit / Üdvözlünk! / Welcome**.
+- Informal "you", friendly but not chummy ("Intră în cont", "Lépj be", "Log in").
+- Buttons start with a verb. No "OK", no "Submit".
+- Error messages say what to do ("Introdu o adresă de e-mail validă") and never blame the user.
+- The login heading is neutral, because the visitor may be new: **Bine ai venit / Üdvözlünk! / Welcome**.
 
-## Hozzáférhetőség
+## Accessibility
 
-- Minden mezőnek látható címkéje van (lebegő címke), a placeholder nem helyettesíti.
-- Fókusz: `:focus-visible` esetén 3 px-es, szerepszínű körvonal, 2 px távolsággal.
-- A szerepváltó `radiogroup`, nyilakkal is kezelhető. A menük Escape-re és a fókusz kilépésére bezárulnak.
-- Hibánál a fókusz az első hibás mezőre ugrik, a hibaüzenet `aria-describedby`-jal kapcsolódik.
+- Every field has a visible label (floating label); the placeholder never replaces it.
+- Focus: with `:focus-visible`, a 3 px outline in the role colour, offset by 2 px.
+- The role switch is a `radiogroup` and works with arrow keys. Menus close on Escape and when focus leaves them.
+- On a failed submit, focus jumps to the first invalid field; the error is linked with `aria-describedby`.
 
-### Kontraszt (WCAG 2.1)
+### Contrast (WCAG 2.1)
 
-| Szöveg / háttér | Arány | AA normál szöveg (4.5) | AA nagy szöveg (3.0) |
+| Text / background | Ratio | AA normal text (4.5) | AA large text (3.0) |
 |---|---|---|---|
-| `--ink` fehéren | 15.83 | ✅ | ✅ |
-| `--muted` fehéren | 7.48 | ✅ | ✅ |
-| fehér `#2B64FF`-n (munkáltató gomb) | 4.81 | ✅ | ✅ |
-| fehér `#E42D4A`-n (jelölt gomb, hover) | 4.40 | ❌ | ✅ |
-| fehér `#E1415A`-n (fejléc gomb) | 4.11 | ❌ | ✅ |
-| fehér `#FB3C59`-n (jelölt gomb) | 3.56 | ❌ | ✅ |
-| `#FB3C59` `#F4F7FD`-n (jelölt link a kártyán) | 3.32 | ❌ | ✅ |
-| `#7A8291` fehéren (halvány segédszöveg) | 3.87 | ❌ | ✅ |
-| placeholder `#9AA1AE` fehéren | 2.60 | ❌ | ❌ |
-| fehér `#10B981`-en (zöld címke a kártyán) | 2.54 | ❌ | ❌ |
+| `--ink` on white | 15.83 | ✅ | ✅ |
+| `--muted` on white | 7.48 | ✅ | ✅ |
+| white on `#2B64FF` (employer button) | 4.81 | ✅ | ✅ |
+| white on `#E42D4A` (candidate button, hover) | 4.40 | ❌ | ✅ |
+| white on `#E1415A` (header button) | 4.11 | ❌ | ✅ |
+| white on `#FB3C59` (candidate button) | 3.56 | ❌ | ✅ |
+| `#FB3C59` on `#F4F7FD` (candidate link on the card) | 3.32 | ❌ | ✅ |
+| `#7A8291` on white (faint helper text) | 3.87 | ❌ | ✅ |
+| placeholder `#9AA1AE` on white | 2.60 | ❌ | ❌ |
+| white on `#10B981` (green badge on the card) | 2.54 | ❌ | ❌ |
 
-A 16 px-es, 600-as gombszöveg nem számít „nagy szövegnek” (ahhoz 18.66 px félkövér kell),
-ezért a piros gombok elmaradnak az AA szinttől.
+16 px / 600 button text does not count as "large text" (that needs 18.66 px bold), so the red buttons fall short of AA.
 
-## Ismert hiányosságok
+## Known issues
 
-1. **Piros gomb kontrasztja.** A jelölt gomb `#FB3C59` alapon 3.56. Javaslat: gombnál `#D92846`
-   (≈ 4.6), a színpadon maradhat a világosabb árnyalat.
-2. **Placeholder és halvány szöveg.** `#9AA1AE` → legalább `#737A88`.
-3. **Mobil belső margó.** A 600 px alatti szabályt egy későbbi felülírás elnyomja, ezért mobilon is
-   32 / 38 / 26 px marad az űrlapkártya margója. Szándékosan nem javítottuk, mert látható változás lenne.
-4. **A CSS rétegzett.** Az `auth.css` iterációk naplója: a későbbi blokkok felülírják a korábbiakat
-   (`/* v96: … */`, `/* v113: … */`). Működik, de nehéz benne eligazodni. Élesítés előtt érdemes
-   összevonni, a tokeneket egy helyre gyűjteni.
+1. **Red button contrast.** The candidate button is 3.56 on `#FB3C59`. Suggestion: `#D92846` for buttons
+   (4.84); the stage can keep the lighter shade.
+2. **Placeholder and faint text.** `#9AA1AE` → at least `#6B7280` (4.83, already the `--mu` token).
+3. **Mobile padding.** The ≤ 600 px rule is overridden by a later block, so the form card keeps 32 / 38 / 26 px
+   padding on mobile too. Left as is on purpose, because fixing it is a visible change.
+4. **Layered CSS.** `auth.css` is an iteration log: later blocks override earlier ones (`/* v96: … */`,
+   `/* v113: … */`). It works, but it is hard to navigate. Consolidate it and gather the tokens in one place
+   before going to production.

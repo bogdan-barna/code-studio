@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en" class="swap bg-fade">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DreamJobs Auth – Design system</title>
+<meta name="description" content="Design system of the DreamJobs.ro login and registration screens: colour, type, spacing, components, motion, accessibility and graphics.">
+<link rel="icon" href="../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/auth.css?v=113">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  /* Page layout only. The live components below use the real ../assets/auth.css. */
+  body.ds{display:block;min-height:0;background:#fff;color:var(--dj-ink)}
+  .ds a{color:var(--accent)}
+  .ds code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em}
+  .ds-top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:20px;height:64px;padding:0 clamp(16px,3vw,32px);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--dj-ln)}
+  .ds-top .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--dj-ink)}
+  .ds-top .brand img{height:28px}
+  .ds-top .brand span{font-size:14px;font-weight:500;color:var(--dj-muted);padding-left:12px;border-left:1px solid var(--dj-line)}
+  .ds-ctl{margin-left:auto;display:flex;padding:4px;gap:4px;background:var(--dj-track);border-radius:12px}
+  .ds-ctl button{border:0;background:none;border-radius:9px;padding:7px 14px;font:500 14px/1 var(--dj-font);color:var(--dj-muted);cursor:pointer;transition:background var(--t) var(--ease),color .2s}
+  .ds-ctl button[aria-pressed="true"]{background:var(--accent);color:#fff}
+  .ds-shell{display:grid;grid-template-columns:220px minmax(0,1fr);max-width:1280px;margin:0 auto}
+  .ds-side{position:sticky;top:64px;align-self:start;height:calc(100vh - 64px);overflow:auto;padding:28px 12px 28px clamp(16px,3vw,32px)}
+  .ds-side a{display:block;padding:7px 12px;border-radius:9px;font-size:14px;color:var(--dj-muted);text-decoration:none}
+  .ds-side a:hover{background:var(--dj-card-bg);color:var(--dj-ink)}
+  .ds-side a.on{background:var(--accent-soft);color:var(--accent);font-weight:500}
+  .ds-main{padding:0 clamp(16px,4vw,56px) 120px;min-width:0}
+  .hero{margin:28px 0 8px;border-radius:24px;padding:clamp(28px,5vw,56px);color:#fff;background:linear-gradient(160deg,var(--accent) 0%,var(--accent) 45%,color-mix(in srgb,var(--accent) 60%,#fff) 100%);transition:background var(--t) var(--ease);position:relative;overflow:hidden}
+  .hero h1{font-size:clamp(34px,4.4vw,52px);line-height:1.08;font-weight:600;margin:0 0 14px;letter-spacing:-.01em;max-width:14ch}
+  .hero p{font-size:18px;line-height:1.55;margin:0 0 24px;max-width:52ch;color:rgba(255,255,255,.92)}
+  .hero .links{display:flex;flex-wrap:wrap;gap:10px}
+  .hero .links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;background:#fff;color:var(--dj-ink);font-weight:500;font-size:15px;text-decoration:none}
+  .hero .links a.ghost{background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+  .hero img{position:absolute;right:clamp(-40px,2vw,40px);bottom:-10px;height:115%;max-height:360px;pointer-events:none}
+  .ds-main section{padding:56px 0 8px;scroll-margin-top:64px}
+  .ds-main h2{font-size:28px;line-height:1.2;font-weight:600;margin:0 0 8px}
+  .ds-main h3{font-size:16px;font-weight:600;margin:32px 0 12px}
+  .lead{color:var(--dj-muted);margin:0 0 20px;max-width:70ch;line-height:1.6}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+  .sw-card{all:unset;cursor:pointer;display:grid;border:1px solid var(--dj-ln);border-radius:14px;overflow:hidden;padding-bottom:12px;font-size:13px;line-height:1.5;background:#fff;transition:box-shadow .2s,transform .2s}
+  .sw-card:hover{box-shadow:0 10px 24px -12px rgba(30,35,40,.25);transform:translateY(-1px)}
+  .sw-card:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .sw-card i{display:block;height:68px;margin-bottom:10px;border-bottom:1px solid var(--dj-ln)}
+  .sw-card b,.sw-card code,.sw-card small{padding:0 12px} .sw-card b{font-weight:600} .sw-card code{color:var(--dj-muted)} .sw-card small{color:var(--dj-mu)}
+  .sw-card.copied code::after{content:"  copied";color:var(--dj-ok)}
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px 28px}
+  .bgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .bgs figure{margin:0}
+  .bgs .tile{height:150px;border-radius:14px;padding:14px;font-weight:600;font-size:18px;line-height:1.15;border:1px solid var(--dj-ln);transition:background var(--t) var(--ease)}
+  .bgs figcaption{font-size:13px;color:var(--dj-muted);padding:8px 2px}
+  table.t{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}
+  table.t th,table.t td{text-align:left;padding:10px 12px;border-top:1px solid var(--dj-ln);vertical-align:top}
+  table.t th{font-weight:600;color:var(--dj-muted);font-size:13px}
+  .tscroll{overflow-x:auto}
+  .type-row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;align-items:baseline;padding:16px 0;border-top:1px solid var(--dj-ln)}
+  .type-row small{display:block;font-size:13px;color:var(--dj-muted)} .type-row small+small{color:var(--dj-mu);font-size:12px}
+  .scale{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+  .scale div{display:grid;gap:6px;justify-items:center;font-size:12px;color:var(--dj-muted)}
+  .scale i{display:block;background:var(--accent-soft);border:1px solid var(--accent);transition:all var(--t) var(--ease)}
+  .boxes{display:flex;gap:16px;flex-wrap:wrap}
+  .boxes div{width:132px;height:88px;background:#fff;border:1px solid var(--dj-line);display:grid;place-items:center;text-align:center;font-size:12px;color:var(--dj-muted);line-height:1.4}
+  .demo{background:var(--dj-card-bg);border:1px solid var(--dj-card-border);border-radius:24px;padding:28px}
+  .demo > * + *{margin-top:16px}
+  .demo .row-aux{margin-top:12px}
+  .demo .terms{margin-top:16px}
+  .label{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--dj-mu);margin:0 0 10px}
+  .motion-demo{display:grid;gap:10px;max-width:520px}
+  .motion-demo .track{position:relative;height:52px;background:var(--dj-card-bg);border-radius:12px;border:1px solid var(--dj-ln)}
+  .motion-demo .dot{position:absolute;top:8px;left:8px;width:36px;height:36px;border-radius:10px;background:var(--accent);transition:transform var(--t) var(--ease),background var(--t)}
+  .motion-demo.go .dot{transform:translateX(calc(min(520px,100%) - 54px))}
+  .motion-demo button{justify-self:start;border:1px solid var(--dj-line);background:#fff;border-radius:10px;padding:9px 14px;font:500 14px var(--dj-font);cursor:pointer}
+  .scenes{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+  .scenes figure{margin:0}
+  .scenes img{width:100%;border-radius:16px;box-shadow:0 18px 40px -22px rgba(18,29,36,.35),0 0 0 1px rgba(30,35,40,.06);display:block;background:#fff}
+  .scenes figcaption{font-size:13px;color:var(--dj-muted);padding:10px 2px 0}
+  .figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+  .figs figure{margin:0;border:1px solid var(--dj-ln);border-radius:14px;overflow:hidden;background:#fff}
+  .figs .pair{display:grid;grid-template-columns:1fr 1fr}
+  .figs .pair div,.figs .one{height:190px;display:grid;place-items:center;padding:10px}
+  .figs img{max-width:100%;max-height:170px}
+  .figs .red{background:#FB3C59} .figs .blue{background:#2B64FF} .figs .one{background:var(--dj-card-bg)}
+  .figs figcaption{font-size:12px;padding:10px 12px;color:var(--dj-muted);line-height:1.45} .figs figcaption b{color:var(--dj-ink);font-weight:500;display:block}
+  .pass,.fail{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px}
+  .pass{background:#E6F4EC;color:var(--dj-ok)} .fail{background:#FBEAEC;color:var(--dj-err)}
+  .chip{display:inline-block;padding:3px 10px;border-radius:7px;color:#fff;font-weight:500;font-size:13px}
+  .principles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;counter-reset:p}
+  .principles div{border:1px solid var(--dj-ln);border-radius:16px;padding:20px;counter-increment:p}
+  .principles div::before{content:counter(p,decimal-leading-zero);display:block;color:var(--accent);font-weight:600;font-size:13px;margin-bottom:8px}
+  .principles b{display:block;font-weight:600;margin-bottom:6px}
+  .principles p{margin:0;color:var(--dj-muted);font-size:14px;line-height:1.55}
+  .issues{counter-reset:i;display:grid;gap:12px;padding:0;margin:0;list-style:none}
+  .issues li{border:1px solid var(--dj-ln);border-left:4px solid var(--dj-err);border-radius:12px;padding:14px 18px;line-height:1.55;font-size:15px}
+  .res{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+  .res a{display:block;border:1px solid var(--dj-ln);border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--dj-ink);transition:border-color .2s}
+  .res a:hover{border-color:var(--accent)} .res a b{display:block;font-weight:600;margin-bottom:4px} .res a span{font-size:13px;color:var(--dj-muted)}
+  .ds-foot{margin-top:72px;padding-top:24px;border-top:1px solid var(--dj-ln);font-size:13px;color:var(--dj-mu)}
+  @media (max-width:960px){.ds-shell{grid-template-columns:1fr} .ds-side{display:none} .hero img{display:none}}
+  @media (max-width:640px){.type-row{grid-template-columns:1fr;gap:6px} .ds-top .brand span{display:none}}
+</style>
+</head>
+<body class="ds" data-role="candidate">
+<header class="ds-top">
+  <a class="brand" href="#top"><img src="../assets/logo.png" alt="DreamJobs.ro"><span>Auth design system</span></a>
+  <div class="ds-ctl" role="group" aria-label="Preview role">
+    <button type="button" data-r="candidate" aria-pressed="true">Candidate</button>
+    <button type="button" data-r="employer" aria-pressed="false">Employer</button>
+  </div>
+</header>
+<div class="ds-shell">
+<nav class="ds-side" aria-label="Sections"><a href="#principles">Principles</a><a href="#colour">Colour</a><a href="#type">Typography</a><a href="#space">Spacing & shape</a><a href="#layout">Layout</a><a href="#motion">Motion</a><a href="#components">Components</a><a href="#showcase">Showcase</a><a href="#voice">Voice</a><a href="#a11y">Accessibility</a><a href="#graphics">Graphics</a><a href="#issues">Known issues</a><a href="#resources">Resources</a></nav>
+<main class="ds-main" id="top">
+
+<div class="hero">
+  <h1>One login, two doors.</h1>
+  <p>The design system of the DreamJobs.ro login and registration screens. Every value on this page was measured on the working prototype, and every component below is rendered with its real stylesheet. Switch the role at the top to see the system recolour.</p>
+  <div class="links">
+    <a href="../index.html">Open the login page</a>
+    <a href="../register.html">Open the registration page</a>
+    <a class="ghost" href="tokens.json" download>tokens.json</a>
+    <a class="ghost" href="tokens.css" download>tokens.css</a>
+  </div>
+  <img class="cand-fig" src="../assets/candidate-woman-blue.svg" alt="">
+</div>
+
+<section id="principles">
+  <h2>Principles</h2>
+  <div class="principles">
+    <div><b>One login, two doors</b><p>Candidates and employers sign in on the same page. The role switch recolours it and swaps copy, figures and the showcase card; it never reloads.</p></div>
+    <div><b>Colour tells you who you are</b><p>The role colour is the only strong colour. It marks the primary action, focus, selection and the stage. Everything else is neutral.</p></div>
+    <div><b>Calm, direct voice</b><p>Short sentences, offers rather than orders. No stacked exclamation marks and no marketing copy next to the form.</p></div>
+    <div><b>The form leads</b><p>The left column stays white and simple. Colour and motion live on the right-hand stage, which steps aside on mobile.</p></div>
+    <div><b>Three equal languages</b><p>Romanian, Hungarian and English are each written for their readers. Layouts must hold the longest string.</p></div>
+  </div>
+</section>
+
+<section id="colour">
+  <h2>Colour</h2>
+  <p class="lead">Click a swatch to copy its value. The swatches using <code>var(--accent)</code> elsewhere on this page follow the role toggle.</p>
+  <h3>Neutrals and feedback</h3>
+  <div class="grid"><button type="button" class="sw-card" data-copy="#1E2328" title="Copy #1E2328"><i style="background:#1E2328"></i><b>--ink</b><code>#1E2328</code><small>Headings, body</small></button><button type="button" class="sw-card" data-copy="#1B1F27" title="Copy #1B1F27"><i style="background:#1B1F27"></i><b>--ink2</b><code>#1B1F27</code><small>Card text</small></button><button type="button" class="sw-card" data-copy="#50555F" title="Copy #50555F"><i style="background:#50555F"></i><b>--muted</b><code>#50555F</code><small>Subtitle, helper</small></button><button type="button" class="sw-card" data-copy="#6B7280" title="Copy #6B7280"><i style="background:#6B7280"></i><b>--mu</b><code>#6B7280</code><small>Secondary text</small></button><button type="button" class="sw-card" data-copy="#CDD2E1" title="Copy #CDD2E1"><i style="background:#CDD2E1"></i><b>--line</b><code>#CDD2E1</code><small>Field border</small></button><button type="button" class="sw-card" data-copy="#EEF0F4" title="Copy #EEF0F4"><i style="background:#EEF0F4"></i><b>--ln</b><code>#EEF0F4</code><small>Dividers</small></button><button type="button" class="sw-card" data-copy="#EEF1F6" title="Copy #EEF1F6"><i style="background:#EEF1F6"></i><b>--track</b><code>#EEF1F6</code><small>Tracks, bars</small></button><button type="button" class="sw-card" data-copy="#F4F7FD" title="Copy #F4F7FD"><i style="background:#F4F7FD"></i><b>card bg</b><code>#F4F7FD</code><small>Form card</small></button><button type="button" class="sw-card" data-copy="#E6EBF5" title="Copy #E6EBF5"><i style="background:#E6EBF5"></i><b>card border</b><code>#E6EBF5</code><small>Form card</small></button><button type="button" class="sw-card" data-copy="#14804A" title="Copy #14804A"><i style="background:#14804A"></i><b>--ok</b><code>#14804A</code><small>Success</small></button><button type="button" class="sw-card" data-copy="#C42B3C" title="Copy #C42B3C"><i style="background:#C42B3C"></i><b>--err</b><code>#C42B3C</code><small>Error</small></button><button type="button" class="sw-card" data-copy="#E1415A" title="Copy #E1415A"><i style="background:#E1415A"></i><b>brand pink</b><code>#E1415A</code><small>Header, showcase card</small></button></div>
+  <h3>Swap scheme (default)</h3><div class="cols"><div><p class="label">Candidate</p><div class="grid"><button type="button" class="sw-card" data-copy="#FB3C59" title="Copy #FB3C59"><i style="background:#FB3C59"></i><b>--accent</b><code>#FB3C59</code></button><button type="button" class="sw-card" data-copy="#E42D4A" title="Copy #E42D4A"><i style="background:#E42D4A"></i><b>--accent-h</b><code>#E42D4A</code></button><button type="button" class="sw-card" data-copy="#FDECEF" title="Copy #FDECEF"><i style="background:#FDECEF"></i><b>--accent-soft</b><code>#FDECEF</code></button><button type="button" class="sw-card" data-copy="#FF5470" title="Copy #FF5470"><i style="background:#FF5470"></i><b>--stage-disc</b><code>#FF5470</code></button></div></div><div><p class="label">Employer</p><div class="grid"><button type="button" class="sw-card" data-copy="#2B64FF" title="Copy #2B64FF"><i style="background:#2B64FF"></i><b>--accent</b><code>#2B64FF</code></button><button type="button" class="sw-card" data-copy="#1F52E6" title="Copy #1F52E6"><i style="background:#1F52E6"></i><b>--accent-h</b><code>#1F52E6</code></button><button type="button" class="sw-card" data-copy="#E9F0FC" title="Copy #E9F0FC"><i style="background:#E9F0FC"></i><b>--accent-soft</b><code>#E9F0FC</code></button><button type="button" class="sw-card" data-copy="#3D72FF" title="Copy #3D72FF"><i style="background:#3D72FF"></i><b>--stage-disc</b><code>#3D72FF</code></button></div></div></div><h3>Classic scheme (?colors=classic)</h3><div class="cols"><div><p class="label">Candidate</p><div class="grid"><button type="button" class="sw-card" data-copy="#1E64E1" title="Copy #1E64E1"><i style="background:#1E64E1"></i><b>--accent</b><code>#1E64E1</code></button><button type="button" class="sw-card" data-copy="#1752BE" title="Copy #1752BE"><i style="background:#1752BE"></i><b>--accent-h</b><code>#1752BE</code></button><button type="button" class="sw-card" data-copy="#E9F0FC" title="Copy #E9F0FC"><i style="background:#E9F0FC"></i><b>--accent-soft</b><code>#E9F0FC</code></button><button type="button" class="sw-card" data-copy="#3A78EA" title="Copy #3A78EA"><i style="background:#3A78EA"></i><b>--stage-disc</b><code>#3A78EA</code></button></div></div><div><p class="label">Employer</p><div class="grid"><button type="button" class="sw-card" data-copy="#E1415A" title="Copy #E1415A"><i style="background:#E1415A"></i><b>--accent</b><code>#E1415A</code></button><button type="button" class="sw-card" data-copy="#C8324B" title="Copy #C8324B"><i style="background:#C8324B"></i><b>--accent-h</b><code>#C8324B</code></button><button type="button" class="sw-card" data-copy="#FDECEF" title="Copy #FDECEF"><i style="background:#FDECEF"></i><b>--accent-soft</b><code>#FDECEF</code></button><button type="button" class="sw-card" data-copy="#E85A70" title="Copy #E85A70"><i style="background:#E85A70"></i><b>--stage-disc</b><code>#E85A70</code></button></div></div></div>
+  <h3>Stage backgrounds <span style="font-weight:400;color:var(--dj-muted)">(?bg=)</span></h3>
+  <div class="bgs"><figure><div class="tile" style="background:linear-gradient(180deg,var(--accent) 0%,var(--accent) 30%,color-mix(in srgb,var(--accent) 55%,#fff) 58%,color-mix(in srgb,var(--accent) 12%,#fff) 88%);color:#fff">Jobul potrivit,<br>mai aproape.</div><figcaption><code>fade</code> · default</figcaption></figure><figure><div class="tile" style="background:radial-gradient(90% 60% at 0% 0%,rgba(255,255,255,.14),transparent 70%),var(--accent);color:#fff">Jobul potrivit,<br>mai aproape.</div><figcaption><code>color</code></figcaption></figure><figure><div class="tile" style="background:radial-gradient(90% 60% at 0% 0%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 70%),color-mix(in srgb,var(--accent) 9%,#fff);color:#1E2328">Jobul potrivit,<br>mai aproape.</div><figcaption><code>pastel</code></figcaption></figure><figure><div class="tile" style="background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,0) 50%,rgba(0,0,0,.12)),color-mix(in srgb,var(--accent) 80%,#1E2328);color:#fff">Jobul potrivit,<br>mai aproape.</div><figcaption><code>muted</code></figcaption></figure><figure><div class="tile" style="background:radial-gradient(120% 70% at 0% 0%,color-mix(in srgb,var(--accent) 38%,transparent) 0%,transparent 60%),radial-gradient(90% 60% at 100% 100%,color-mix(in srgb,var(--accent) 22%,transparent) 0%,transparent 65%),#1E2328;color:#fff">Jobul potrivit,<br>mai aproape.</div><figcaption><code>charcoal</code> · candidate only</figcaption></figure></div>
+</section>
+
+<section id="type">
+  <h2>Typography</h2>
+  <p class="lead">One family, Poppins, in three weights: 400, 500 and 600. No italics. Fallback: <code>system-ui, sans-serif</code>.</p>
+  <div class="type-row"><div><small>Display · stage h2</small><small>clamp(36px, 3.3vw, 50px) · 600 · 1.12</small></div><span style="font-size:clamp(36px,3.3vw,50px);font-weight:600;line-height:1.12;letter-spacing:-.01em">Jobul potrivit, mai aproape.</span></div><div class="type-row"><div><small>H1 · form heading</small><small>30px · 600 · 1.15</small></div><span style="font-size:30px;font-weight:600;line-height:1.15">Bine ai venit</span></div><div class="type-row"><div><small>Perks</small><small>18px · 400 · 1.55</small></div><span style="font-size:18px">Aplici rapid, cu CV-ul salvat în cont</span></div><div class="type-row"><div><small>Body, fields</small><small>16px · 400 · 1.55</small></div><span style="font-size:16px;line-height:1.55">Intră în cont ca să aplici și să urmărești aplicările tale.</span></div><div class="type-row"><div><small>Button</small><small>16px · 600</small></div><span style="font-size:16px;font-weight:600">Intră în cont</span></div><div class="type-row"><div><small>Role label</small><small>15px · 600</small></div><span style="font-size:15px;font-weight:600">Candidat</span></div><div class="type-row"><div><small>Social button</small><small>14px · 500</small></div><span style="font-size:14px;font-weight:500">Autentificare cu Google</span></div><div class="type-row"><div><small>Nav</small><small>14px · 400</small></div><span style="font-size:14px">Joburi  ·  Companii  ·  Blog</span></div><div class="type-row"><div><small>Helper, error</small><small>13px · 400</small></div><span style="font-size:13px;color:#50555F">Cel puțin 8 caractere</span></div><div class="type-row"><div><small>Badge</small><small>11px · 600 · caps</small></div><span style="font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase">12.400+</span></div>
+</section>
+
+<section id="space">
+  <h2>Spacing, shape and depth</h2>
+  <h3>Spacing scale (px)</h3>
+  <div class="scale"><div><i style="width:4px;height:4px"></i>4</div><div><i style="width:6px;height:6px"></i>6</div><div><i style="width:8px;height:8px"></i>8</div><div><i style="width:10px;height:10px"></i>10</div><div><i style="width:12px;height:12px"></i>12</div><div><i style="width:14px;height:14px"></i>14</div><div><i style="width:16px;height:16px"></i>16</div><div><i style="width:18px;height:18px"></i>18</div><div><i style="width:20px;height:20px"></i>20</div><div><i style="width:24px;height:24px"></i>24</div><div><i style="width:28px;height:28px"></i>28</div><div><i style="width:32px;height:32px"></i>32</div><div><i style="width:38px;height:38px"></i>38</div></div>
+  <p class="lead" style="margin-top:16px">Fields sit 14–16 px apart; paired fields have a 14 px gap. The form card has 32 / 38 / 26 px padding and a 560 px maximum width.</p>
+  <h3>Radius</h3>
+  <div class="boxes"><div style="border-radius:3px">3px<br>flag</div><div style="border-radius:9px">9px<br>tab</div><div style="border-radius:12px">12px<br>field, button</div><div style="border-radius:14px">14px<br>role switch</div><div style="border-radius:18px">18px<br>dropdown</div><div style="border-radius:20px">20px<br>showcase card</div><div style="border-radius:24px">24px<br>form card</div></div>
+  <h3>Sizes</h3>
+  <div class="tscroll"><table class="t"><tr><th>Element</th><th>Height</th><th>Radius</th></tr><tr><td>Text field</td><td>56px</td><td>12px</td></tr><tr><td>Primary button</td><td>52px</td><td>12px</td></tr><tr><td>Email-code button</td><td>50px</td><td>12px</td></tr><tr><td>Social button</td><td>48px</td><td>12px</td></tr><tr><td>Role switch</td><td>56–64px</td><td>14px</td></tr><tr><td>Showcase card</td><td>300px wide, ×1.3</td><td>20px</td></tr><tr><td>Dropdown</td><td>–</td><td>18–20px</td></tr><tr><td>Form card</td><td>max 560px</td><td>24px</td></tr><tr><td>Header</td><td>75px</td><td>–</td></tr></table></div>
+  <h3>Shadows</h3>
+  <p class="lead">Depth comes from borders first; shadows only on floating elements.</p>
+  <div class="boxes">
+    <div style="border:0;border-radius:12px;box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 28%,transparent)">Primary button<br><code>0 6px 18px accent 28%</code></div>
+    <div style="border:0;border-radius:18px;box-shadow:0 18px 40px rgba(18,29,36,.14)">Dropdown<br><code>0 18px 40px</code></div>
+    <div style="border:0;border-radius:20px;box-shadow:0 24px 50px -20px rgba(30,35,40,.28),0 0 0 1px rgba(30,35,40,.06)">Showcase card<br><code>0 24px 50px -20px</code></div>
+  </div>
+</section>
+
+<section id="layout">
+  <h2>Layout and breakpoints</h2>
+  <p class="lead">Two columns: the form on the left, the coloured stage on the right. Below 900 px the page becomes a single column and the stage is hidden. The showcase card zoom steps down with the viewport: 1.3 → 1.1 (&lt; 1600 × 880) → 0.92 (&lt; 1440 × 800) → 0.82 (&lt; 1300 × 720).</p>
+  <div class="tscroll"><table class="t"><tr><th>Width (px)</th><th>What changes</th></tr><tr><td style="white-space:nowrap">≥ 1520</td><td>Header items 16px; “Nu ai cont?” label next to the sign-up button</td></tr><tr><td style="white-space:nowrap">1160–1519</td><td>Header label hidden; below 1300 a smaller logo</td></tr><tr><td style="white-space:nowrap">≤ 1200</td><td>Role switch sub-label hidden, 56px buttons</td></tr><tr><td style="white-space:nowrap">≤ 1159</td><td>Header items move into the burger menu</td></tr><tr><td style="white-space:nowrap">≤ 1100</td><td>One stage chip hidden, figures move closer</td></tr><tr><td style="white-space:nowrap">≤ 900</td><td>Single column, the stage is hidden</td></tr><tr><td style="white-space:nowrap">≤ 600</td><td>Mobile: full-width form</td></tr><tr><td style="white-space:nowrap">≤ 420</td><td>Small phone: tighter role switch</td></tr></table></div>
+</section>
+
+<section id="motion">
+  <h2>Motion</h2>
+  <p class="lead"><code>--ease: cubic-bezier(.22,.8,.24,1)</code> – a quick start and a soft landing. The colour glides over in <code>480ms</code> on a role switch; the copy fades out and is replaced 180 ms later. The showcase card moves to a new scene every 4 s and pauses in a background tab. With <code>prefers-reduced-motion</code>, transitions drop to 1 ms and animations stop.</p>
+  <div class="motion-demo" id="motionDemo"><div class="track"><span class="dot"></span></div><button type="button">Play 480 ms, --ease</button></div>
+</section>
+
+<section id="components">
+  <h2>Components</h2>
+  <p class="lead">Live elements, rendered with the production stylesheet. Anatomy and states: <a href="https://github.com/bogdan-barna/code-studio/blob/main/prototypes/dreamjobs/auth/docs/02-components.md">02-components.md</a>.</p>
+  <div class="cols">
+    <div>
+      <p class="label">Role switch</p>
+      <div class="demo"><div class="role" role="radiogroup" aria-label="Tip de cont"><span class="thumb" aria-hidden="true"></span><button type="button" role="radio" data-role-btn="candidate" aria-checked="true" tabindex="0"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></span><span><b>Candidat</b><small>Caut un loc de muncă</small></span></button><button type="button" role="radio" data-role-btn="employer" aria-checked="false" tabindex="-1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"></path></svg></span><span><b>Angajator</b><small>Recrutez pentru o companie</small></span></button><div class="hi" aria-hidden="true"><span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></span><span><b>Candidat</b><small>Caut un loc de muncă</small></span></span><span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"></path></svg></span><span><b>Angajator</b><small>Recrutez pentru o companie</small></span></span></div></div></div>
+      <p class="label" style="margin-top:28px">Social sign-in and divider</p>
+      <div class="demo"><div class="social"><button class="soc" type="button"><img src="../assets/linkedin.svg" alt=""><span>Continuă cu LinkedIn</span></button><button class="soc" type="button"><img src="../assets/google.svg" alt=""><span>Continuă cu Google</span></button></div><p class="or">sau cu adresa de e-mail</p></div>
+      <p class="label" style="margin-top:28px">Buttons: primary, busy, secondary</p>
+      <div class="demo"><button class="primary" type="button"><span class="sw">Intră în cont</span><span class="spin" aria-hidden="true"></span><svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button><button class="primary busy" disabled type="button"><span class="sw">Intră în cont</span><span class="spin" aria-hidden="true"></span><svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button><button class="code-btn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg><span>Intră cu un cod primit pe e-mail</span></button></div>
+    </div>
+    <div>
+      <p class="label">Text field: empty, filled, invalid, password</p>
+      <div class="demo"><div class="f"><div class="in"><input placeholder=" " id="sg-a" type="text" value="" aria-describedby="sg-e-a"><label class="fl-l" for="sg-a">Adresa de e-mail</label></div><p class="err" id="sg-e-a" role="alert"></p></div><div class="f"><div class="in"><input placeholder=" " id="sg-b" type="email" value="ana@exemplu.ro" aria-describedby="sg-e-b"><label class="fl-l" for="sg-b">Adresa de e-mail</label></div><p class="err" id="sg-e-b" role="alert"></p></div><div class="f bad"><div class="in"><input placeholder=" " id="sg-c" type="email" value="ana@" aria-invalid="true" aria-describedby="sg-e-c"><label class="fl-l" for="sg-c">Adresa de e-mail</label></div><p class="err" id="sg-e-c" role="alert">Introdu o adresă de e-mail validă.</p></div><div class="f"><div class="in pw"><input placeholder=" " id="sg-d" type="password" value="Parola123!" aria-describedby="sg-e-d"><label class="fl-l" for="sg-d">Parolă</label><button class="eye" type="button" aria-pressed="false" aria-label="Arată parola"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle><path class="slash" d="M4 4l16 16" style="display: none;"></path></svg></button></div><p class="err" id="sg-e-d" role="alert"></p></div></div>
+      <p class="label" style="margin-top:28px">Password rules and checkboxes</p>
+      <div class="demo"><div class="f"><div class="in pw"><input placeholder=" " id="sg-pass" name="password" type="password" autocomplete="new-password" aria-describedby="sg-e-pass sg-pw-rules" value="Parola1"><label class="fl-l" for="sg-pass">Parolă</label><button class="eye" type="button" aria-pressed="false" aria-label="Arată parola"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle><path class="slash" d="M4 4l16 16" style="display: none;"></path></svg></button></div><p class="err" id="sg-e-pass" role="alert"></p><ul class="pw-rules" id="sg-pw-rules" aria-label="Cerințe pentru parolă"><li class="miss">Cel puțin 8 caractere</li><li class="met">Literă mare</li><li class="met">Literă mică</li><li class="met">Număr</li><li class="miss">Caracter special</li></ul></div><div class="row-aux"><label class="remember"><input type="checkbox" checked> <span>Ține-mă minte</span></label><a class="link" href="#">Ai uitat parola?</a></div><label class="terms"><input type="checkbox" id="sg-terms" ><span>Accept <a href="#">termenii și condițiile generale de utilizare</a>.</span></label></div>
+    </div>
+  </div>
+</section>
+
+<section id="showcase">
+  <h2>Showcase card</h2>
+  <p class="lead">A 300 px card on the stage that cycles through the product, one scene every 4 s. It is HTML and CSS, not an image, so it is translated and stays sharp. It always uses the brand red <code>#E1415A</code>, for both roles.</p>
+  <h3>Candidate · 6 scenes</h3>
+  <div class="scenes"><figure><img loading="lazy" src="img/showcase-candidate-1.webp" alt="Candidate showcase scene: CV generator" width="250" height="251"><figcaption>1. CV generator</figcaption></figure><figure><img loading="lazy" src="img/showcase-candidate-2.webp" alt="Candidate showcase scene: Cover letter" width="250" height="251"><figcaption>2. Cover letter</figcaption></figure><figure><img loading="lazy" src="img/showcase-candidate-3.webp" alt="Candidate showcase scene: Jobs for you" width="250" height="251"><figcaption>3. Jobs for you</figcaption></figure><figure><img loading="lazy" src="img/showcase-candidate-4.webp" alt="Candidate showcase scene: Jobs across the country" width="250" height="251"><figcaption>4. Jobs across the country</figcaption></figure><figure><img loading="lazy" src="img/showcase-candidate-5.webp" alt="Candidate showcase scene: Company profile" width="250" height="251"><figcaption>5. Company profile</figcaption></figure><figure><img loading="lazy" src="img/showcase-candidate-6.webp" alt="Candidate showcase scene: Salary calculator" width="250" height="251"><figcaption>6. Salary calculator</figcaption></figure></div>
+  <h3>Employer · 7 scenes</h3>
+  <div class="scenes"><figure><img loading="lazy" src="img/showcase-employer-1.webp" alt="Employer showcase scene: Company profile" width="250" height="251"><figcaption>1. Company profile</figcaption></figure><figure><img loading="lazy" src="img/showcase-employer-2.webp" alt="Employer showcase scene: New job ad" width="250" height="251"><figcaption>2. New job ad</figcaption></figure><figure><img loading="lazy" src="img/showcase-employer-3.webp" alt="Employer showcase scene: National reach" width="250" height="251"><figcaption>3. National reach</figcaption></figure><figure><img loading="lazy" src="img/showcase-employer-4.webp" alt="Employer showcase scene: Included promotion" width="250" height="251"><figcaption>4. Included promotion</figcaption></figure><figure><img loading="lazy" src="img/showcase-employer-5.webp" alt="Employer showcase scene: Candidates" width="250" height="251"><figcaption>5. Candidates</figcaption></figure><figure><img loading="lazy" src="img/showcase-employer-6.webp" alt="Employer showcase scene: CV database" width="250" height="251"><figcaption>6. CV database</figcaption></figure><figure><img loading="lazy" src="img/showcase-employer-7.webp" alt="Employer showcase scene: Job ad performance" width="250" height="251"><figcaption>7. Job ad performance</figcaption></figure></div>
+</section>
+
+<section id="voice">
+  <h2>Voice and copy</h2>
+  <p class="lead">Informal “you”, friendly but not chummy. Buttons start with a verb; no “OK” or “Submit”. Errors say what to do and never blame. The login heading is neutral, because the visitor may be new.</p>
+  <div class="tscroll"><table class="t"><tr><th></th><th>Română</th><th>Magyar</th><th>English</th></tr><tr><th>Login heading</th><td>Bine ai venit</td><td>Üdvözlünk!</td><td>Welcome</td></tr><tr><th>Register heading</th><td>Creează-ți contul</td><td>Hozd létre a fiókod</td><td>Create your account</td></tr><tr><th>Stage, candidate</th><td>Jobul potrivit, mai aproape.</td><td>A megfelelő állás, közelebb.</td><td>The right job, closer.</td></tr><tr><th>Stage, employer</th><td>Echipa potrivită, mai repede.</td><td>A megfelelő csapat, gyorsabban.</td><td>The right team, faster.</td></tr><tr><th>Submit, candidate</th><td>Intră în cont</td><td>Belépés</td><td>Sign in</td></tr><tr><th>Submit, employer</th><td>Intră în contul de angajator</td><td>Belépés munkáltatóként</td><td>Sign in as employer</td></tr></table></div>
+</section>
+
+<section id="a11y">
+  <h2>Accessibility</h2>
+  <p class="lead">Every field has a visible floating label. Focus shows a 3 px role-coloured outline. The role switch is a radio group that works with arrow keys; menus close on Escape and when focus leaves them. On a failed submit, focus moves to the first invalid field.</p>
+  <h3>White text on colour (WCAG 2.1 AA)</h3>
+  <div class="tscroll"><table class="t"><tr><th>Background</th><th>Ratio</th><th>Normal text (4.5)</th><th>Large text (3.0)</th></tr>
+  <tr><td><span class="chip" style="background:#2B64FF">#2B64FF</span></td><td>4.81</td><td><span class="pass">Pass</span></td><td><span class="pass">Pass</span></td></tr><tr><td><span class="chip" style="background:#E42D4A">#E42D4A</span></td><td>4.40</td><td><span class="fail">Fail</span></td><td><span class="pass">Pass</span></td></tr><tr><td><span class="chip" style="background:#E1415A">#E1415A</span></td><td>4.11</td><td><span class="fail">Fail</span></td><td><span class="pass">Pass</span></td></tr><tr><td><span class="chip" style="background:#FB3C59">#FB3C59</span></td><td>3.56</td><td><span class="fail">Fail</span></td><td><span class="pass">Pass</span></td></tr><tr><td><span class="chip" style="background:#10B981">#10B981</span></td><td>2.54</td><td><span class="fail">Fail</span></td><td><span class="fail">Fail</span></td></tr>
+  <tr><td><code>--ink</code> on white</td><td>15.83</td><td><span class="pass">Pass</span></td><td><span class="pass">Pass</span></td></tr>
+  <tr><td><code>--muted</code> on white</td><td>7.48</td><td><span class="pass">Pass</span></td><td><span class="pass">Pass</span></td></tr>
+  <tr><td>Placeholder <code>#9AA1AE</code> on white</td><td>2.60</td><td><span class="fail">Fail</span></td><td><span class="fail">Fail</span></td></tr></table></div>
+</section>
+
+<section id="graphics">
+  <h2>Graphics</h2>
+  <p class="lead">Flat vector figures (SVG). Each one has a classic and a swap version, shown here on its own stage colour: classic on the left, the default swap file on the right. Full inventory: <a href="https://github.com/bogdan-barna/code-studio/blob/main/prototypes/dreamjobs/auth/docs/04-graphics.md">04-graphics.md</a>.</p>
+  <div class="figs"><figure><div class="pair"><div class="blue"><img src="../assets/candidate-man.svg" alt="candidate-man" loading="lazy"></div><div class="red"><img src="../assets/candidate-man-blue.svg" alt="candidate-man-blue" loading="lazy"></div></div><figcaption><b>Male job seeker</b>candidate-man.svg · candidate-man-blue.svg</figcaption></figure><figure><div class="pair"><div class="blue"><img src="../assets/candidate-woman-red.svg" alt="candidate-woman-red" loading="lazy"></div><div class="red"><img src="../assets/candidate-woman-blue.svg" alt="candidate-woman-blue" loading="lazy"></div></div><figcaption><b>Female job seeker</b>candidate-woman-red.svg · candidate-woman-blue.svg</figcaption></figure><figure><div class="pair"><div class="red"><img src="../assets/employer-woman-solo.svg" alt="employer-woman-solo" loading="lazy"></div><div class="blue"><img src="../assets/employer-woman-solo-light.svg" alt="employer-woman-solo-light" loading="lazy"></div></div><figcaption><b>HR woman</b>employer-woman-solo.svg · employer-woman-solo-light.svg</figcaption></figure><figure><div class="pair"><div class="red"><img src="../assets/employer-man-solo.svg" alt="employer-man-solo" loading="lazy"></div><div class="blue"><img src="../assets/employer-man-solo-light.svg" alt="employer-man-solo-light" loading="lazy"></div></div><figcaption><b>Manager</b>employer-man-solo.svg · employer-man-solo-light.svg</figcaption></figure><figure><div class="pair"><div class="red"><img src="../assets/employer-tower.svg" alt="employer-tower" loading="lazy"></div><div class="blue"><img src="../assets/employer-tower-light.svg" alt="employer-tower-light" loading="lazy"></div></div><figcaption><b>Office tower</b>employer-tower.svg · employer-tower-light.svg</figcaption></figure>
+  <figure><div class="one" style="background:#2B64FF"><img src="../assets/cloud.svg" alt="cloud" loading="lazy"></div><figcaption><b>Cloud</b>cloud.svg</figcaption></figure>
+  <figure><div class="one" style="background:#FB3C59"><img src="../assets/rocket.svg" alt="rocket" loading="lazy"></div><figcaption><b>Rocket</b>rocket.svg</figcaption></figure>
+  <figure><div class="one"><img src="../assets/logo.png" alt="DreamJobs.ro logo" style="max-height:56px" loading="lazy"></div><figcaption><b>Logo</b>logo.png · 8000 × 1458</figcaption></figure>
+  <figure><div class="one" style="display:flex;gap:12px;justify-content:center"><img src="../assets/flag-ro.svg" alt="" style="width:40px"><img src="../assets/flag-hu.svg" alt="" style="width:40px"><img src="../assets/flag-en.svg" alt="" style="width:40px"><img src="../assets/google.svg" alt="" style="width:26px"><img src="../assets/linkedin.svg" alt="" style="width:26px"></div><figcaption><b>Flags and sign-in icons</b>flag-*.svg · google.svg · linkedin.svg</figcaption></figure>
+  </div>
+  <h3>Not in use (earlier iterations)</h3>
+  <div class="figs"><figure><div class="one"><img src="../assets/candidate-register.svg" alt="candidate-register" loading="lazy"></div><figcaption>candidate-register.svg</figcaption></figure><figure><div class="one"><img src="../assets/candidate-register-blue.svg" alt="candidate-register-blue" loading="lazy"></div><figcaption>candidate-register-blue.svg</figcaption></figure><figure><div class="one"><img src="../assets/candidate-woman.svg" alt="candidate-woman" loading="lazy"></div><figcaption>candidate-woman.svg</figcaption></figure><figure><div class="one"><img src="../assets/candidate-woman-cv.svg" alt="candidate-woman-cv" loading="lazy"></div><figcaption>candidate-woman-cv.svg</figcaption></figure><figure><div class="one"><img src="../assets/employer-man.svg" alt="employer-man" loading="lazy"></div><figcaption>employer-man.svg</figcaption></figure><figure><div class="one"><img src="../assets/employer-woman.svg" alt="employer-woman" loading="lazy"></div><figcaption>employer-woman.svg</figcaption></figure><figure><div class="one"><img src="../assets/cloud-small.svg" alt="cloud-small" loading="lazy"></div><figcaption>cloud-small.svg</figcaption></figure><figure><div class="one"><img src="../assets/shop-cloud.svg" alt="shop-cloud" loading="lazy"></div><figcaption>shop-cloud.svg</figcaption></figure></div>
+</section>
+
+<section id="issues">
+  <h2>Known issues</h2>
+  <ol class="issues">
+    <li><b>Red button contrast.</b> White on <code>#FB3C59</code> is 3.56:1. Suggested button colour: <code>#D92846</code> (4.84:1); the stage can keep the lighter red.</li>
+    <li><b>Placeholder and faint text.</b> <code>#9AA1AE</code> is 2.60:1. Use at least <code>#6B7280</code> (4.83:1, already the <code>--mu</code> token).</li>
+    <li><b>Mobile padding.</b> A later override beats the ≤ 600 px rule, so the form card keeps desktop padding on phones.</li>
+    <li><b>Layered CSS.</b> <code>auth.css</code> is a stack of iteration overrides. Consolidate it around <code>tokens.css</code> before production.</li>
+  </ol>
+</section>
+
+<section id="resources">
+  <h2>Resources</h2>
+  <div class="res">
+    <a href="tokens.json" download><b>tokens.json</b><span>All tokens, both colour schemes</span></a>
+    <a href="tokens.css" download><b>tokens.css</b><span>The same as CSS custom properties</span></a>
+    <a href="https://github.com/bogdan-barna/code-studio/blob/main/prototypes/dreamjobs/auth/README.md"><b>README</b><span>Running, URL parameters, structure</span></a>
+    <a href="https://github.com/bogdan-barna/code-studio/blob/main/prototypes/dreamjobs/auth/docs/01-design-system.md"><b>01 · Design system</b><span>The full written reference</span></a>
+    <a href="https://github.com/bogdan-barna/code-studio/blob/main/prototypes/dreamjobs/auth/docs/02-components.md"><b>02 · Components</b><span>Anatomy and states</span></a>
+    <a href="https://github.com/bogdan-barna/code-studio/blob/main/prototypes/dreamjobs/auth/docs/03-architecture.md"><b>03 · Architecture</b><span>Vue structure and recipes</span></a>
+    <a href="https://github.com/bogdan-barna/code-studio/blob/main/prototypes/dreamjobs/auth/docs/04-graphics.md"><b>04 · Graphics</b><span>Every asset and its versions</span></a>
+  </div>
+  <p class="ds-foot">DreamJobs.ro · Auth prototype · Values measured at 1440 px with the default settings.</p>
+</section>
+</main>
+</div>
+<script>
+  // Role preview: the same body[data-role] switch the real page uses.
+  function setRole(r) {
+    document.body.dataset.role = r;
+    document.querySelectorAll('.ds-ctl button').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.r === r)); });
+    document.querySelectorAll('.role button[data-role-btn]').forEach(function (x) { var on = x.dataset.roleBtn === r; x.setAttribute('aria-checked', String(on)); x.tabIndex = on ? 0 : -1; });
+    var fig = document.querySelector('.hero img');
+    fig.src = r === 'candidate' ? '../assets/candidate-woman-blue.svg' : '../assets/employer-woman-solo-light.svg';
+  }
+  document.querySelectorAll('.ds-ctl button').forEach(function (b) { b.addEventListener('click', function () { setRole(b.dataset.r); }); });
+  document.querySelectorAll('.role button[data-role-btn]').forEach(function (b) { b.addEventListener('click', function () { setRole(b.dataset.roleBtn); }); });
+  // Password eye buttons
+  document.querySelectorAll('.eye').forEach(function (e) {
+    e.addEventListener('click', function () {
+      var i = e.parentNode.querySelector('input'), show = i.type === 'password';
+      i.type = show ? 'text' : 'password'; e.setAttribute('aria-pressed', String(show));
+      e.querySelector('.slash').style.display = show ? '' : 'none';
+    });
+  });
+  document.querySelectorAll('.demo a[href="#"]').forEach(function (a) { a.addEventListener('click', function (ev) { ev.preventDefault(); }); });
+  // Copy a swatch value
+  document.querySelectorAll('.sw-card').forEach(function (c) {
+    c.addEventListener('click', function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(c.dataset.copy).catch(function () {});
+      c.classList.add('copied'); setTimeout(function () { c.classList.remove('copied'); }, 1200);
+    });
+  });
+  // Motion demo
+  var md = document.getElementById('motionDemo');
+  md.querySelector('button').addEventListener('click', function () { md.classList.toggle('go'); });
+  // Highlight the current section in the side nav
+  var links = {}; document.querySelectorAll('.ds-side a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { Object.values(links).forEach(function (a) { a.classList.remove('on'); }); if (links[e.target.id]) links[e.target.id].classList.add('on'); } });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    document.querySelectorAll('.ds-main section').forEach(function (s) { io.observe(s); });
+  }
+</script>
+</body>
+</html>

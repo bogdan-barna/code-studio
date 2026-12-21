@@ -1,97 +1,99 @@
-# DreamJobs – Bejelentkezés és regisztráció (Vue 3 prototípus)
+# DreamJobs – Login and registration (Vue 3 prototype)
 
-Kattintható prototípus a DreamJobs.ro bejelentkezési és regisztrációs oldalához, jelölteknek és munkáltatóknak.
-Egy oldal, két „ajtó”: a szerepváltó (Candidat / Angajator) az egész oldalt átszínezi, és a szövegeket,
-az illusztrációkat meg a jobb oldali bemutatókártyát is a szerephez igazítja.
+A clickable prototype of the DreamJobs.ro login and registration pages, for candidates and employers.
+One page, two "doors": the role switch (Candidat / Angajator) recolours the whole page and adapts the copy,
+the illustrations and the showcase card on the right to the chosen role.
 
-- **Élő változat:** https://codestudiohub.vercel.app/prototypes/dreamjobs/auth/index.html
-  (regisztráció: `register.html`)
-- **Nyelvek:** román (alap), magyar, angol
-- **Technika:** Vue 3, natív ES-modulokkal, build lépés nélkül
+- **Live:** https://codestudiohub.vercel.app/prototypes/dreamjobs/auth/index.html
+  (registration: `register.html`)
+- **Design system:** https://codestudiohub.vercel.app/prototypes/dreamjobs/auth/design/
+- **Languages:** Romanian (default), Hungarian, English
+- **Stack:** Vue 3 with native ES modules, no build step
 
-> A prototípus űrlapjai nincsenek backendhez kötve. A beküldés után egy „Prototípus: az űrlap még nincs
-> bekötve” üzenet jelenik meg. A LinkedIn-, Google- és kódos belépés gombjai csak látványelemek.
+> The forms are not connected to a backend. After a submit the page shows "Prototip: formularul nu este
+> conectat încă." The LinkedIn, Google and email-code buttons are visual only.
 
-## Gyors indítás
+## Quick start
 
-Az oldal ES-modulokat használ, ezért `file://`-ból megnyitva nem működik, egy egyszerű webszerver kell hozzá.
-Ebben a mappában:
+The page uses ES modules, so it does not work from `file://`; it needs a simple web server.
+In this folder:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Utána: http://localhost:8000/index.html és http://localhost:8000/register.html
+Then open http://localhost:8000/index.html, http://localhost:8000/register.html and the design system at
+http://localhost:8000/design/
 
-Bármilyen statikus szerver jó (`npx serve`, VS Code Live Server stb.). Telepíteni, buildelni nem kell semmit.
+Any static server works (`npx serve`, VS Code Live Server, etc.). Nothing to install or build.
 
-## URL-paraméterek
+## URL parameters
 
-| Paraméter | Értékek | Mit csinál | Megjegyzi? |
+| Parameter | Values | What it does | Remembered? |
 |---|---|---|---|
-| `?lang=` | `ro` · `hu` · `en` | Felület nyelve | igen (`dj-lang`) |
-| `#candidate` / `#employer` | – | Melyik szerep legyen kiválasztva | igen (`dj-role`) |
-| `?colors=classic` | `classic` | Régi színkiosztás: jelölt kék, munkáltató piros. Alapból fordítva: jelölt piros, munkáltató kék | igen (`dj-colors`) |
-| `?bg=` | `fade` (alap) · `color` · `pastel` · `muted` · `charcoal` | A jobb oldali színpad hátterének változatai | igen (`dj-bg`) |
+| `?lang=` | `ro` · `hu` · `en` | Interface language | yes (`dj-lang`) |
+| `#candidate` / `#employer` | – | Which role is selected | yes (`dj-role`) |
+| `?colors=classic` | `classic` | Old colour scheme: candidate blue, employer red. Default is the other way round: candidate red, employer blue | yes (`dj-colors`) |
+| `?bg=` | `fade` (default) · `color` · `pastel` · `muted` · `charcoal` | Background variants of the right-hand stage | yes (`dj-bg`) |
 
-A megjegyzett értékek a böngésző `localStorage`-ában vannak. Alaphelyzetbe állítás: `?colors=swap&bg=fade`,
-vagy a localStorage törlése.
+Remembered values are kept in the browser's `localStorage`. To reset: `?colors=swap&bg=fade`,
+or clear localStorage.
 
-## Mappaszerkezet
+## Folder structure
 
 ```
 auth/
-├── index.html              Bejelentkezés (vékony héj: betölti a Vue appot)
-├── register.html           Regisztráció (ugyanaz a héj, data-page="register")
-├── README.md               Ez a fájl
+├── index.html              Login (thin shell that loads the Vue app)
+├── register.html           Registration (same shell, data-page="register")
+├── README.md               This file
 ├── assets/
-│   ├── auth.css            Az összes stílus (egy fájl)
-│   ├── app/                Vue alkalmazás
-│   │   ├── main.js         Belépési pont
-│   │   ├── App.js          Gyökérkomponens: fejléc + űrlaposzlop + színpad
-│   │   ├── state.js        Közös állapot: nyelv, szerep, szövegek
-│   │   ├── form.js         Űrlaplogika és validálás
-│   │   ├── showcase.js     A bemutatókártyák 4 mp-es jelenetváltója
-│   │   ├── i18n.js         Minden szöveg ro/hu/en nyelven
-│   │   ├── map-data.js     A Románia-térkép pontjai
-│   │   └── components/     Vue komponensek (lásd docs/02-komponensek.md)
-│   ├── vendor/vue.esm-browser.prod.js   Vue 3.5 (helyben tárolva, nem CDN-ről)
-│   └── *.svg, *.png        Illusztrációk, ikonok, zászlók, logó
+│   ├── auth.css            All styles (one file)
+│   ├── app/                Vue application
+│   │   ├── main.js         Entry point
+│   │   ├── App.js          Root component: header + form column + stage
+│   │   ├── state.js        Shared state: language, role, copy
+│   │   ├── form.js         Form logic and validation
+│   │   ├── showcase.js     The 4 s scene timer of the showcase cards
+│   │   ├── i18n.js         All strings in ro/hu/en
+│   │   ├── map-data.js     Dots of the Romania map
+│   │   └── components/     Vue components (see docs/02-components.md)
+│   ├── vendor/vue.esm-browser.prod.js   Vue 3.5 (stored locally, not from a CDN)
+│   └── *.svg, *.png        Illustrations, icons, flags, logo
 ├── docs/
-│   ├── 01-design-system.md Színek, tipográfia, térközök, formák, mozgás, hang
-│   ├── 02-komponensek.md   Minden UI-elem felépítése, állapotai, fájljai
-│   ├── 03-felepites.md     Vue felépítés, állapot, i18n, receptek
-│   └── 04-grafikak.md      Az összes grafika: mi, hol, milyen változatban
+│   ├── 01-design-system.md Colour, type, spacing, shapes, motion, voice, accessibility
+│   ├── 02-components.md    Anatomy, states and files of every UI element
+│   ├── 03-architecture.md  Vue architecture, state, i18n, recipes
+│   └── 04-graphics.md      Every graphic: what, where, which version
 └── design/
-    ├── tokens.json         Design tokenek (szín, betű, méret, árnyék, mozgás)
-    ├── tokens.css          Ugyanezek CSS-változókként
-    └── style-guide.html    Vizuális stílusoldal élő komponensekkel (szerveren át nyisd meg)
+    ├── index.html          Design system page (live on Vercel, see above)
+    ├── img/                Showcase card scenes used by the design system page
+    ├── tokens.json         Design tokens (colour, type, size, shadow, motion)
+    └── tokens.css          The same as CSS custom properties
 ```
 
-A zip-csomagban emellett van egy `design/screenshots/` mappa is: minden oldal, szerep, nyelv,
-képernyőméret és állapot képe 2x felbontásban.
+The zip package also has a `design/screenshots/` folder: every page, role, language, viewport and state at 2x.
 
-## Böngészőtámogatás
+## Browser support
 
-Modern böngészők, nagyjából 2023-tól: Chrome/Edge 111+, Safari 16.4+, Firefox 121+
-(Firefox 126 alatt a bemutatókártya nem kicsinyedik a kisebb képernyőkhöz, mert a CSS `zoom`-ot nem ismeri).
-A korlátot az import map, a CSS `color-mix()`, a `:has()` és a `zoom` adja.
-Régebbi böngészőben az oldal üres maradhat, vagy hibás színekkel jelenik meg.
+Modern browsers from about 2023: Chrome/Edge 111+, Safari 16.4+, Firefox 121+
+(below Firefox 126 the showcase card does not scale down on smaller screens, because CSS `zoom` is not supported).
+The floor comes from import maps, CSS `color-mix()`, `:has()` and `zoom`.
+In older browsers the page may stay blank or show wrong colours.
 
-## Telepítés (deploy)
+## Deployment
 
-A mappa tartalma statikus fájl, a Vercel (vagy bármely statikus tárhely) úgy szolgálja ki, ahogy van.
-CSS-módosítás után érdemes a HTML-ben a `auth.css?v=…` számát növelni, hogy a böngészők ne a régit használják.
+The folder is static files; Vercel (or any static host) serves it as is.
+After a CSS change, bump the number in `auth.css?v=…` in the HTML pages so browsers do not keep the old file.
 
-## Ellenőrzés
+## Verification
 
-A Vue-ra átírt változatot az eredeti, sima JS-es prototípussal vetettük össze, 57 helyzetben
-(oldal × szerep × nyelv × képernyőméret, valamint hibaállapotok, menük, nyelv- és szerepváltás):
-a kirajzolt DOM mindenhol azonos, a képernyőképek csak a folyamatosan animált részeknél térnek el.
+The Vue version was compared with the original plain-JS prototype in 57 situations
+(page × role × language × viewport, plus error states, menus, language and role switching):
+the rendered DOM is identical everywhere, and screenshots differ only in continuously animated areas.
 
-## További dokumentáció
+## More documentation
 
 1. [Design system](docs/01-design-system.md)
-2. [Komponensek](docs/02-komponensek.md)
-3. [Felépítés és fejlesztés](docs/03-felepites.md)
-4. [Grafikák](docs/04-grafikak.md)
+2. [Components](docs/02-components.md)
+3. [Architecture and development](docs/03-architecture.md)
+4. [Graphics](docs/04-graphics.md)
