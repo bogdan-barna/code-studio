@@ -860,3 +860,13 @@ body[data-page="register"][data-role="employer"] .stage .stage-copy{max-width:ca
 .site-menu .emp-sub .emp-strong{color:#1E2328}
 .site-menu .emp-sub .emp-btn{max-width:335px;margin-top:8px;margin-bottom:0;border-bottom:1px solid #CDD2E1;font-weight:500}
 .site-menu .emp-sub .emp-btn-r{border-bottom:0}
+
+/* v113: CV database, nicer blur on the locked candidates: the avatar circle stays crisp, only the initials
+   and the name are blurred (soft text-shadow instead of a filter, so nothing smears past its box) */
+.db .bl,.db .av{filter:none}
+.db .bl{color:transparent;text-shadow:0 0 7px rgba(27,31,39,.42);user-select:none}
+.showcase .cl.db li .av{color:transparent;text-shadow:0 0 5px rgba(255,255,255,.95)}
+.scn.on .db li:first-child .bl{animation:unbl2 2.8s both}
+.showcase .scn.on .cl.db li:first-child .av{animation:unav2 2.8s both}
+@keyframes unbl2{0%,86%{color:transparent;text-shadow:0 0 7px rgba(27,31,39,.42)}96%,100%{color:var(--ink2);text-shadow:0 0 0 rgba(27,31,39,0)}}
+@keyframes unav2{0%,86%{color:transparent;text-shadow:0 0 5px rgba(255,255,255,.95)}96%,100%{color:#fff;text-shadow:0 0 0 rgba(255,255,255,0)}}
