@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="hu" class="swap bg-fade">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DreamJobs auth – stílusoldal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/auth.css">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  /* style-guide layout only; components use the real auth.css */
+  body.sg{display:block;background:#fff;min-height:0}
+  .sg-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:14px clamp(16px,4vw,48px);background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--dj-ln)}
+  .sg-top img{height:30px}
+  .sg-top h1{font-size:16px;font-weight:600;margin:0;color:var(--dj-muted)}
+  .sg-top nav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+  .sg-top nav a{color:var(--dj-ink);text-decoration:none} .sg-top nav a:hover{color:var(--accent)}
+  .sg-ctl{margin-left:auto;display:flex;gap:8px}
+  .sg-ctl button{border:1px solid var(--dj-line);background:#fff;border-radius:10px;padding:8px 12px;font:500 14px var(--dj-font);cursor:pointer}
+  .sg-ctl button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .sg-main{max-width:1120px;margin:0 auto;padding:24px clamp(16px,4vw,48px) 96px}
+  .sg-main section{padding:40px 0;border-bottom:1px solid var(--dj-ln)}
+  .sg-main h2{font-size:24px;font-weight:600;margin:0 0 6px}
+  .sg-main h3{font-size:15px;font-weight:600;margin:28px 0 12px;color:var(--dj-muted)}
+  .sg-lead{color:var(--dj-muted);margin:0 0 20px;max-width:680px}
+  .sg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+  .sg-sw{border:1px solid var(--dj-ln);border-radius:14px;overflow:hidden;font-size:13px;display:grid;padding-bottom:10px}
+  .sg-sw i{display:block;height:72px;margin-bottom:10px;border-bottom:1px solid var(--dj-ln)}
+  .sg-sw b,.sg-sw code,.sg-sw small{padding:0 12px} .sg-sw code{color:var(--dj-muted);font-size:12px} .sg-sw small{color:var(--dj-mu)}
+  .sg-type div{display:grid;grid-template-columns:220px 1fr;gap:18px;align-items:baseline;padding:14px 0;border-top:1px solid var(--dj-ln)}
+  .sg-type small{color:var(--dj-mu);font-size:13px}
+  .sg-demo{background:var(--dj-card-bg);border:1px solid var(--dj-card-border);border-radius:24px;padding:28px;max-width:560px}
+  .sg-demo > * + *{margin-top:16px}
+  .sg-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;align-items:start}
+  .sg-scale{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+  .sg-scale div{display:grid;gap:6px;justify-items:center;font-size:12px;color:var(--dj-muted)}
+  .sg-scale i{display:block;background:var(--accent-soft);border:1px solid var(--accent)}
+  .sg-shapes{display:flex;gap:18px;flex-wrap:wrap}
+  .sg-shapes div{width:120px;height:80px;background:#fff;border:1px solid var(--dj-line);display:grid;place-items:center;font-size:12px;color:var(--dj-muted)}
+  .sg-figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+  .sg-figs figure{margin:0;border:1px solid var(--dj-ln);border-radius:14px;overflow:hidden}
+  .sg-figs .pair{display:grid;grid-template-columns:1fr 1fr}
+  .sg-figs .pair div,.sg-figs .one{height:200px;display:grid;place-items:center;padding:10px}
+  .sg-figs img{max-width:100%;max-height:180px}
+  .sg-figs .red{background:#FB3C59} .sg-figs .blue{background:#2B64FF} .sg-figs .one{background:#F4F7FD}
+  .sg-figs figcaption{font-size:12px;padding:10px 12px;color:var(--dj-muted)}
+  .sg-motion{display:flex;gap:12px;align-items:center}
+  .sg-motion i{width:48px;height:48px;border-radius:12px;background:var(--accent);transition:transform var(--t) var(--ease)}
+  .sg-motion:hover i{transform:translateX(220px)}
+  table.sg-t{border-collapse:collapse;width:100%;font-size:14px}
+  table.sg-t td,table.sg-t th{text-align:left;padding:9px 10px;border-top:1px solid var(--dj-ln)}
+  table.sg-t th{font-weight:600;color:var(--dj-muted)}
+  @media (max-width:700px){.sg-type div{grid-template-columns:1fr;gap:4px}}
+</style>
+</head>
+<body class="sg" data-role="candidate">
+<header class="sg-top">
+  <img src="../assets/logo.png" alt="DreamJobs.ro">
+  <h1>Bejelentkezés · stílusoldal</h1>
+  <nav><a href="#szinek">Színek</a><a href="#tipo">Tipográfia</a><a href="#formak">Térköz, formák</a><a href="#komponensek">Komponensek</a><a href="#mozgas">Mozgás</a><a href="#grafikak">Grafikák</a></nav>
+  <div class="sg-ctl" role="group" aria-label="Szerep">
+    <button type="button" data-r="candidate" aria-pressed="true">Jelölt</button>
+    <button type="button" data-r="employer" aria-pressed="false">Munkáltató</button>
+  </div>
+</header>
+<main class="sg-main">
+<p class="sg-lead" style="margin-top:12px">Az élő komponensek az igazi <code>auth.css</code>-t használják, a jobb felső gombokkal a szerep (és vele a szín) váltható.
+Részletes leírás: <a href="../docs/01-design-system.md">docs/01-design-system.md</a>. Szerveren át nyisd meg (pl. <code>python3 -m http.server</code> az <code>auth</code> mappában), különben a betűtípus és a képek egy része nem töltődik be.</p>
+
+<section id="szinek">
+  <h2>Színek</h2>
+  <p class="sg-lead">Egyetlen erős szín van: a szerepszín. Minden más semleges. A fejléc és a bemutatókártya a márka-rózsaszínt használja.</p>
+  <h3>Semleges és visszajelző színek</h3>
+  <div class="sg-grid"><div class="sg-sw"><i style="background:#1E2328"></i><b>ink</b><code>#1E2328</code><small>Címek, szöveg</small></div><div class="sg-sw"><i style="background:#1B1F27"></i><b>ink2</b><code>#1B1F27</code><small>Kártyaszöveg</small></div><div class="sg-sw"><i style="background:#50555F"></i><b>muted</b><code>#50555F</code><small>Alcím, segédszöveg</small></div><div class="sg-sw"><i style="background:#6B7280"></i><b>mu</b><code>#6B7280</code><small>Másodlagos</small></div><div class="sg-sw"><i style="background:#CDD2E1"></i><b>line</b><code>#CDD2E1</code><small>Mezőkeret</small></div><div class="sg-sw"><i style="background:#EEF0F4"></i><b>ln</b><code>#EEF0F4</code><small>Elválasztó</small></div><div class="sg-sw"><i style="background:#EEF1F6"></i><b>track</b><code>#EEF1F6</code><small>Sáv</small></div><div class="sg-sw"><i style="background:#F4F7FD"></i><b>card-bg</b><code>#F4F7FD</code><small>Űrlapkártya</small></div><div class="sg-sw"><i style="background:#14804A"></i><b>ok</b><code>#14804A</code><small>Siker</small></div><div class="sg-sw"><i style="background:#C42B3C"></i><b>err</b><code>#C42B3C</code><small>Hiba</small></div><div class="sg-sw"><i style="background:#E1415A"></i><b>brand pink</b><code>#E1415A</code><small>Fejléc, bemutatókártya</small></div></div>
+  <h3>Jelölt · swap (alap)</h3><div class="sg-grid"><div class="sg-sw"><i style="background:#FB3C59"></i><b>accent</b><code>#FB3C59</code></div><div class="sg-sw"><i style="background:#E42D4A"></i><b>accent-h</b><code>#E42D4A</code></div><div class="sg-sw"><i style="background:#FDECEF"></i><b>accent-soft</b><code>#FDECEF</code></div><div class="sg-sw"><i style="background:#FF5470"></i><b>stage-disc</b><code>#FF5470</code></div></div><h3>Munkáltató · swap (alap)</h3><div class="sg-grid"><div class="sg-sw"><i style="background:#2B64FF"></i><b>accent</b><code>#2B64FF</code></div><div class="sg-sw"><i style="background:#1F52E6"></i><b>accent-h</b><code>#1F52E6</code></div><div class="sg-sw"><i style="background:#E9F0FC"></i><b>accent-soft</b><code>#E9F0FC</code></div><div class="sg-sw"><i style="background:#3D72FF"></i><b>stage-disc</b><code>#3D72FF</code></div></div><h3>Jelölt · classic</h3><div class="sg-grid"><div class="sg-sw"><i style="background:#1E64E1"></i><b>accent</b><code>#1E64E1</code></div><div class="sg-sw"><i style="background:#1752BE"></i><b>accent-h</b><code>#1752BE</code></div><div class="sg-sw"><i style="background:#E9F0FC"></i><b>accent-soft</b><code>#E9F0FC</code></div><div class="sg-sw"><i style="background:#3A78EA"></i><b>stage-disc</b><code>#3A78EA</code></div></div><h3>Munkáltató · classic</h3><div class="sg-grid"><div class="sg-sw"><i style="background:#E1415A"></i><b>accent</b><code>#E1415A</code></div><div class="sg-sw"><i style="background:#C8324B"></i><b>accent-h</b><code>#C8324B</code></div><div class="sg-sw"><i style="background:#FDECEF"></i><b>accent-soft</b><code>#FDECEF</code></div><div class="sg-sw"><i style="background:#E85A70"></i><b>stage-disc</b><code>#E85A70</code></div></div>
+  <h3>Kontraszt (fehér szöveg)</h3>
+  <table class="sg-t"><tr><th>Háttér</th><th>Arány</th><th>AA normál</th><th>AA nagy</th></tr>
+  <tr><td><span style="background:#2B64FF;color:#fff;padding:3px 8px;border-radius:6px">#2B64FF</span></td><td>4.81</td><td>✅</td><td>✅</td></tr>
+  <tr><td><span style="background:#E42D4A;color:#fff;padding:3px 8px;border-radius:6px">#E42D4A</span></td><td>4.40</td><td>❌</td><td>✅</td></tr>
+  <tr><td><span style="background:#E1415A;color:#fff;padding:3px 8px;border-radius:6px">#E1415A</span></td><td>4.11</td><td>❌</td><td>✅</td></tr>
+  <tr><td><span style="background:#FB3C59;color:#fff;padding:3px 8px;border-radius:6px">#FB3C59</span></td><td>3.56</td><td>❌</td><td>✅</td></tr></table>
+</section>
+
+<section id="tipo">
+  <h2>Tipográfia</h2>
+  <p class="sg-lead">Poppins 400 / 500 / 600. Dőlt nincs, oldalanként legfeljebb három vastagság.</p>
+  <div class="sg-type"><div><small>Színpad címe · clamp(36–50px) / 600</small><span style="font-size:47.5px;font-weight:600;line-height:1.12">Jobul potrivit, mai aproape.</span></div><div><small>H1 · 30px / 600</small><span style="font-size:30px;font-weight:600;line-height:1.15">Bine ai venit</span></div><div><small>Előnyök · 18px / 400</small><span style="font-size:18px">Aplici rapid, cu CV-ul salvat în cont</span></div><div><small>Törzs · 16px / 400</small><span style="font-size:16px;line-height:1.55">Intră în cont ca să aplici și să urmărești aplicările tale.</span></div><div><small>Gomb · 16px / 600</small><span style="font-size:16px;font-weight:600">Intră în cont</span></div><div><small>Szerepváltó · 15px / 600</small><span style="font-size:15px;font-weight:600">Candidat</span></div><div><small>Közösségi gomb · 14px / 500</small><span style="font-size:14px;font-weight:500">Autentificare cu Google</span></div><div><small>Segédszöveg · 13px / 400</small><span style="font-size:13px;color:#50555F">Cel puțin 8 caractere</span></div><div><small>Címke · 11px / 600</small><span style="font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase">12.400+</span></div></div>
+</section>
+
+<section id="formak">
+  <h2>Térköz, formák, árnyékok</h2>
+  <h3>Térközlépcső (px)</h3>
+  <div class="sg-scale"><div><i style="width:4px;height:4px"></i>4</div><div><i style="width:6px;height:6px"></i>6</div><div><i style="width:8px;height:8px"></i>8</div><div><i style="width:10px;height:10px"></i>10</div><div><i style="width:12px;height:12px"></i>12</div><div><i style="width:14px;height:14px"></i>14</div><div><i style="width:16px;height:16px"></i>16</div><div><i style="width:18px;height:18px"></i>18</div><div><i style="width:20px;height:20px"></i>20</div><div><i style="width:24px;height:24px"></i>24</div><div><i style="width:28px;height:28px"></i>28</div><div><i style="width:32px;height:32px"></i>32</div><div><i style="width:38px;height:38px"></i>38</div></div>
+  <h3>Lekerekítés</h3>
+  <div class="sg-shapes"><div style="border-radius:9px">9px · fül</div><div style="border-radius:12px">12px · mező, gomb</div><div style="border-radius:14px">14px · szerepváltó</div><div style="border-radius:18px">18px · menü</div><div style="border-radius:20px">20px · kártya</div><div style="border-radius:24px">24px · űrlap</div></div>
+  <h3>Árnyékok</h3>
+  <div class="sg-shapes">
+    <div style="border:0;border-radius:12px;box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 28%,transparent)">elsődleges gomb</div>
+    <div style="border:0;border-radius:18px;box-shadow:0 18px 40px rgba(18,29,36,.14)">lenyíló menü</div>
+    <div style="border:0;border-radius:20px;box-shadow:0 24px 50px -20px rgba(30,35,40,.28),0 0 0 1px rgba(30,35,40,.06)">kártya</div>
+  </div>
+</section>
+
+<section id="komponensek">
+  <h2>Komponensek</h2>
+  <p class="sg-lead">Élő elemek az igazi stílusokkal. Leírás: <a href="../docs/02-komponensek.md">docs/02-komponensek.md</a>.</p>
+  <div class="sg-two">
+    <div>
+      <h3>Szerepváltó</h3>
+      <div class="sg-demo"><div class="role" role="radiogroup" aria-label="Tip de cont"><span class="thumb" aria-hidden="true"></span><button type="button" role="radio" data-role-btn="candidate" aria-checked="true" tabindex="0"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></span><span><b>Candidat</b><small>Caut un loc de muncă</small></span></button><button type="button" role="radio" data-role-btn="employer" aria-checked="false" tabindex="-1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"></path></svg></span><span><b>Angajator</b><small>Recrutez pentru o companie</small></span></button><div class="hi" aria-hidden="true"><span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></span><span><b>Candidat</b><small>Caut un loc de muncă</small></span></span><span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"></path></svg></span><span><b>Angajator</b><small>Recrutez pentru o companie</small></span></span></div></div></div>
+      <h3>Közösségi gombok és elválasztó</h3>
+      <div class="sg-demo"><div class="social"><button class="soc" type="button"><img src="../assets/linkedin.svg" alt=""><span>Continuă cu LinkedIn</span></button><button class="soc" type="button"><img src="../assets/google.svg" alt=""><span>Continuă cu Google</span></button></div><p class="or">sau cu adresa de e-mail</p></div>
+      <h3>Gombok</h3>
+      <div class="sg-demo"><button class="primary" type="submit"><span class="sw">Intră în cont</span><span class="spin" aria-hidden="true"></span><svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button><button class="primary busy" disabled type="submit"><span class="sw">Intră în cont</span><span class="spin" aria-hidden="true"></span><svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button><button class="code-btn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg><span>Intră cu un cod primit pe e-mail</span></button></div>
+    </div>
+    <div>
+      <h3>Szövegmezők: üres, kitöltött, hibás, jelszó</h3>
+      <div class="sg-demo"><div class="f"><div class="in"><input placeholder=" " id="sg-a" type="text" value="" aria-describedby="sg-e-a"><label class="fl-l" for="sg-a">Adresa de e-mail</label></div><p class="err" id="sg-e-a" role="alert"></p></div><div class="f"><div class="in"><input placeholder=" " id="sg-b" type="email" value="ana@exemplu.ro" aria-describedby="sg-e-b"><label class="fl-l" for="sg-b">Adresa de e-mail</label></div><p class="err" id="sg-e-b" role="alert"></p></div><div class="f bad"><div class="in"><input placeholder=" " id="sg-c" type="email" value="ana@" aria-invalid="true" aria-describedby="sg-e-c"><label class="fl-l" for="sg-c">Adresa de e-mail</label></div><p class="err" id="sg-e-c" role="alert">Introdu o adresă de e-mail validă.</p></div><div class="f"><div class="in pw"><input placeholder=" " id="sg-d" type="password" value="Parola123!" aria-describedby="sg-e-d"><label class="fl-l" for="sg-d">Parolă</label><button class="eye" type="button" aria-pressed="false" aria-label="Arată parola"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle><path class="slash" d="M4 4l16 16" style="display: none;"></path></svg></button></div><p class="err" id="sg-e-d" role="alert"></p></div></div>
+      <h3>Jelszószabályok, jelölőnégyzetek</h3>
+      <div class="sg-demo"><div class="f"><div class="in pw"><input placeholder=" " id="sg-pass" name="password" type="password" autocomplete="new-password" aria-describedby="sg-e-pass sg-pw-rules" value="Parola1"><label class="fl-l" for="sg-pass">Parolă</label><button class="eye" type="button" aria-pressed="false" aria-label="Arată parola"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle><path class="slash" d="M4 4l16 16" style="display: none;"></path></svg></button></div><p class="err" id="sg-e-pass" role="alert"></p><ul class="pw-rules" id="sg-pw-rules" aria-label="Cerințe pentru parolă"><li class="miss">Cel puțin 8 caractere</li><li class="met">Literă mare</li><li class="met">Literă mică</li><li class="met">Număr</li><li class="miss">Caracter special</li></ul></div><div class="row-aux"><label class="remember"><input type="checkbox" checked=""> <span>Ține-mă minte</span></label><a class="link" href="#">Ai uitat parola?</a></div><label class="terms"><input type="checkbox" id="sg-terms" aria-describedby="e-terms"><span>Accept <a href="#">termenii și condițiile generale de utilizare</a>.</span></label></div>
+    </div>
+  </div>
+</section>
+
+<section id="mozgas">
+  <h2>Mozgás</h2>
+  <p class="sg-lead">Easing: <code>cubic-bezier(.22,.8,.24,1)</code> · szerepszín-váltás 480 ms · szövegcsere 180 ms késéssel · bemutatókártya-jelenet 4 s. Vidd fölé az egeret:</p>
+  <div class="sg-motion"><i></i><span>480 ms, --ease</span></div>
+</section>
+
+<section id="grafikak">
+  <h2>Grafikák</h2>
+  <p class="sg-lead">Figurák classic és swap változatban (balra a classic, jobbra az alap swap séma fájlja, mindkettő a saját színpadszínén). Teljes lista: <a href="../docs/04-grafikak.md">docs/04-grafikak.md</a>.</p>
+  <div class="sg-figs"><figure><div class="pair"><div class="blue"><img src="../assets/candidate-man.svg" alt="candidate-man"></div><div class="red"><img src="../assets/candidate-man-blue.svg" alt="candidate-man-blue"></div></div><figcaption>candidate-man.svg · candidate-man-blue.svg</figcaption></figure><figure><div class="pair"><div class="blue"><img src="../assets/candidate-woman-red.svg" alt="candidate-woman-red"></div><div class="red"><img src="../assets/candidate-woman-blue.svg" alt="candidate-woman-blue"></div></div><figcaption>candidate-woman-red.svg · candidate-woman-blue.svg</figcaption></figure><figure><div class="pair"><div class="red"><img src="../assets/employer-woman-solo.svg" alt="employer-woman-solo"></div><div class="blue"><img src="../assets/employer-woman-solo-light.svg" alt="employer-woman-solo-light"></div></div><figcaption>employer-woman-solo.svg · employer-woman-solo-light.svg</figcaption></figure><figure><div class="pair"><div class="red"><img src="../assets/employer-man-solo.svg" alt="employer-man-solo"></div><div class="blue"><img src="../assets/employer-man-solo-light.svg" alt="employer-man-solo-light"></div></div><figcaption>employer-man-solo.svg · employer-man-solo-light.svg</figcaption></figure><figure><div class="pair"><div class="red"><img src="../assets/employer-tower.svg" alt="employer-tower"></div><div class="blue"><img src="../assets/employer-tower-light.svg" alt="employer-tower-light"></div></div><figcaption>employer-tower.svg · employer-tower-light.svg</figcaption></figure>
+  <figure><div class="one" style="background:#2B64FF"><img src="../assets/cloud.svg" alt="cloud"></div><figcaption>cloud.svg</figcaption></figure>
+  <figure><div class="one" style="background:#FB3C59"><img src="../assets/rocket.svg" alt="rocket"></div><figcaption>rocket.svg</figcaption></figure>
+  <figure><div class="one"><img src="../assets/logo.png" alt="logo" style="max-height:60px"></div><figcaption>logo.png</figcaption></figure>
+  <figure><div class="one" style="gap:12px;display:flex;justify-content:center"><img src="../assets/flag-ro.svg" alt="" style="width:44px"><img src="../assets/flag-hu.svg" alt="" style="width:44px"><img src="../assets/flag-en.svg" alt="" style="width:44px"><img src="../assets/google.svg" alt="" style="width:28px"><img src="../assets/linkedin.svg" alt="" style="width:28px"></div><figcaption>zászlók, Google, LinkedIn</figcaption></figure>
+  </div>
+  <h3>Nem használt (korábbi iterációk)</h3>
+  <div class="sg-figs"><figure><div class="one"><img src="../assets/candidate-register.svg" alt="candidate-register"></div><figcaption>candidate-register.svg</figcaption></figure><figure><div class="one"><img src="../assets/candidate-register-blue.svg" alt="candidate-register-blue"></div><figcaption>candidate-register-blue.svg</figcaption></figure><figure><div class="one"><img src="../assets/candidate-woman.svg" alt="candidate-woman"></div><figcaption>candidate-woman.svg</figcaption></figure><figure><div class="one"><img src="../assets/candidate-woman-cv.svg" alt="candidate-woman-cv"></div><figcaption>candidate-woman-cv.svg</figcaption></figure><figure><div class="one"><img src="../assets/employer-man.svg" alt="employer-man"></div><figcaption>employer-man.svg</figcaption></figure><figure><div class="one"><img src="../assets/employer-woman.svg" alt="employer-woman"></div><figcaption>employer-woman.svg</figcaption></figure><figure><div class="one"><img src="../assets/cloud-small.svg" alt="cloud-small"></div><figcaption>cloud-small.svg</figcaption></figure><figure><div class="one"><img src="../assets/shop-cloud.svg" alt="shop-cloud"></div><figcaption>shop-cloud.svg</figcaption></figure></div>
+</section>
+</main>
+<script>
+  // role toggle: same body[data-role] switch the real page uses
+  document.querySelectorAll('.sg-ctl button, .role button[data-role-btn]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var r = b.dataset.r || b.dataset.roleBtn;
+      document.body.dataset.role = r;
+      document.querySelectorAll('.sg-ctl button').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.r === r)); });
+      document.querySelectorAll('.role button[data-role-btn]').forEach(function (x) { x.setAttribute('aria-checked', String(x.dataset.roleBtn === r)); });
+    });
+  });
+  // eye buttons
+  document.querySelectorAll('.eye').forEach(function (e) {
+    e.addEventListener('click', function () {
+      var i = e.parentNode.querySelector('input'), on = i.type === 'password';
+      i.type = on ? 'text' : 'password'; e.setAttribute('aria-pressed', String(on));
+      e.querySelector('.slash').style.display = on ? '' : 'none';
+    });
+  });
+  document.querySelectorAll('form, a[href="#"]').forEach(function (x) { x.addEventListener('click', function (ev) { if (x.tagName === 'A') ev.preventDefault(); }); });
+</script>
+</body>
+</html>
