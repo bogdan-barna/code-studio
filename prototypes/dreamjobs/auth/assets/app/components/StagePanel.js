@@ -33,7 +33,8 @@ function useCardFit(card, woman, man) {
   const schedule = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit); };
   onMounted(() => {
     addEventListener('resize', schedule);
-    [woman.value, man.value].forEach(el => el.addEventListener('load', schedule));
+    // the figures have a fixed height but their width comes from the image, so measure again once each one has loaded
+    [woman.value.querySelector('img'), man.value].forEach(img => { if (!img.complete) img.addEventListener('load', schedule); });
     schedule();
   });
   onBeforeUnmount(() => removeEventListener('resize', schedule));

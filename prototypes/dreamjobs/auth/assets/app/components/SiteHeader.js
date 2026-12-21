@@ -54,7 +54,10 @@ export default {
       page, t, copyRole, LANGS, links: SITE_LINKS, siteUrl, current, lang,
       empOpen, subOpen, menuOpen, langOpen, empBox, empBtn, burger, siteMenu, langBox, langBtn, langPop,
       toggleLang, pickLang, langKeys,
-      empFocusOut: e => { if (!empBox.value.contains(e.relatedTarget)) empOpen.value = false; }
+      // Tab out of a menu closes it. Only when focus lands somewhere else on the page: Safari does not
+      // focus buttons and links on click, so a null target must not close the menu before the click lands.
+      empFocusOut: e => { if (e.relatedTarget && !empBox.value.contains(e.relatedTarget)) empOpen.value = false; },
+      langFocusOut: e => { if (e.relatedTarget && !langBox.value.contains(e.relatedTarget)) langOpen.value = false; }
     };
   },
   template: `
@@ -70,7 +73,7 @@ export default {
       </div>
     </div>
   </nav>
-  <div class="lang" ref="langBox"><button type="button" class="lang-btn" ref="langBtn" aria-haspopup="menu" :aria-expanded="String(langOpen)" :aria-label="t('langLabel')" @click="toggleLang"><img class="flag" :src="current().flag" alt=""><svg class="caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="lang-pop" role="menu" ref="langPop" :hidden="!langOpen" @keydown="langKeys"><button v-for="l in LANGS" :key="l.id" type="button" role="menuitemradio" :data-lang-id="l.id" :aria-checked="String(l.id === lang)" @click="pickLang(l.id)"><img :src="l.flag" alt=""><span>{{ l.name }}</span><i v-if="l.id === lang" class="dot"></i></button></div></div>
+  <div class="lang" ref="langBox" @focusout="langFocusOut"><button type="button" class="lang-btn" ref="langBtn" aria-haspopup="menu" :aria-expanded="String(langOpen)" :aria-label="t('langLabel')" @click="toggleLang"><img class="flag" :src="current().flag" alt=""><svg class="caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="lang-pop" role="menu" ref="langPop" :hidden="!langOpen" @keydown="langKeys"><button v-for="l in LANGS" :key="l.id" type="button" role="menuitemradio" :data-lang-id="l.id" :aria-checked="String(l.id === lang)" @click="pickLang(l.id)"><img :src="l.flag" alt=""><span>{{ l.name }}</span><i v-if="l.id === lang" class="dot"></i></button></div></div>
   </div>
   <div class="top-r" v-if="page === 'login'"><span>{{ t('noAcc') }}</span><a class="btn-ghost go" :href="'register.html#' + copyRole"><span>{{ t('createAcc') }}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
   <div class="top-r" v-else><span>{{ t('haveAcc') }}</span><a class="btn-ghost" :href="'index.html#' + copyRole">{{ t('loginBtn') }}</a></div>
